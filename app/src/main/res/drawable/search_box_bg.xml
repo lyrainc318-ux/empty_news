@@ -2,6 +2,6 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="12dp"/>
-    <solid android:color="#000000"/>  <!-- 微信绿色 -->
+    <solid android:color="#1AAD19"/>  <!-- 微信绿色 -->
     <padding android:left="12dp" android:right="12dp"/>
 </shape>

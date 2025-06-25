@@ -1,0 +1,46 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_note"
+    android:enabled="true"
+    android:icon="@drawable/fastone"
+    android:shortcutShortLabel="@string/new_note_short"
+    android:shortcutLongLabel="@string/new_note_long">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetPackage="com.example.empty_news"
+    android:targetClass="com.example.empty_news.kit.notice" />
+</shortcut>
+    <shortcut
+        android:shortcutId="anews"
+        android:enabled="true"
+        android:icon="@drawable/fasttwo"
+        android:shortcutShortLabel="@string/news"
+        android:shortcutLongLabel="@string/newss">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.empty_news"
+            android:targetClass="com.example.empty_news.a.news" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="barcode"
+        android:enabled="true"
+        android:icon="@drawable/fastthree"
+        android:shortcutShortLabel="@string/createbarcode"
+        android:shortcutLongLabel="@string/create_barcode">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.empty_news"
+            android:targetClass="com.example.empty_news.kit.QrGeneratorActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ascan"
+        android:enabled="true"
+        android:icon="@drawable/scan"
+        android:shortcutShortLabel="@string/ascan"
+        android:shortcutLongLabel="@string/aascan">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.empty_news"
+            android:targetClass="com.example.empty_news.ai.ai_button" />
+    </shortcut>
+    </shortcuts>

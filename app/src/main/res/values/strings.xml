@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">empty-news</string>
+    <string name="app_name">OCEANS</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="欢迎来到首页">home</string>
@@ -38,5 +38,36 @@
     <string name="icon13_desc">图标13描述</string>
     <string name="icon14_desc">图标14描述</string>
     <string name="icon15_desc">图标15描述</string>
+
+    <!--静态快捷方式-->
+    <string name="new_note_short">新建笔记</string>
+    <string name="new_note_long">新建笔记</string>
+    <string name="search_short">新建笔记</string>
+
+    <!--静态快捷方式-->
+    <string name="anews">新闻</string>
+    <string name="news">阅读新闻</string>
+    <string name="newss">在线新闻</string>
+
+    <!--静态快捷方式-->
+    <string name="barcode">生成二维码</string>
+    <string name="createbarcode">生成二维码</string>
+    <string name="create_barcode">生成二维码</string>
+
+    <!--静态快捷方式-->
+    <string name="ascan">联系客服</string>
+    <string name="aascan">联系客服</string>
+    <string name="aaascan">联系客服</string>
+
+    <string name="text_widget_desc">显示自定义文本内容的小组件</string>
+
+    <string name="permission_guide_text">请开启文件访问权限：\n1. 点击下方按钮跳转设置\n2. 找到「权限」选项\n3. 启用「文件与媒体」权限</string>
+    <string name="go_to_settings">立即跳转设置</string>
+
+    <string name="image_item_desc">图片缩略图</string>
+
+    <string name="video_thumbnail">视频缩略图</string>
+
+    <string name="permission_required">需要权限</string>
 
 </resources>

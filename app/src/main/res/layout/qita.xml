@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <!-- 修改后的第二行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="浏览器"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第三行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="查找"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第四行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小组件"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第四行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="计算器"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第四行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="表情包"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+</LinearLayout>

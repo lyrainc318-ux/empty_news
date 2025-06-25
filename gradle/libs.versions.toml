@@ -11,6 +11,7 @@ media3Exoplayer = "1.5.1"
 media3Common = "1.5.1"
 volley = "1.2.1"
 media3Ui = "1.5.1"
+datastoreCoreAndroid = "1.1.4"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -24,6 +25,7 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3Common" }
 volley = { group = "com.android.volley", name = "volley", version.ref = "volley" }
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3Ui" }
+datastore-core-android = { group = "androidx.datastore", name = "datastore-core-android", version.ref = "datastoreCoreAndroid" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

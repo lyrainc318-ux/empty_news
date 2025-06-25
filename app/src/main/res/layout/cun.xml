@@ -1,0 +1,68 @@
+<!-- res/layout/cun.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#FFFFFF">
+
+    <!-- 系统内存信息 -->
+    <TextView
+        android:id="@+id/tv_system_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:text="系统内存"/>
+
+    <ProgressBar
+        android:id="@+id/progress_bar_system"
+        style="@style/PureBwProgressBar"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:max="100"/>
+
+    <TextView
+        android:id="@+id/tv_total_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+    <TextView
+        android:id="@+id/tv_available_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+    <!-- 应用内存信息 -->
+    <TextView
+        android:id="@+id/tv_app_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:text="应用内存"/>
+
+    <TextView
+        android:id="@+id/tv_memory_pss"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+    <TextView
+        android:id="@+id/tv_memory_heap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+    <TextView
+        android:id="@+id/tv_memory_private"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"/>
+
+</LinearLayout>

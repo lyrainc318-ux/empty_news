@@ -28,4 +28,23 @@
 
     </FrameLayout>
 
+    <FrameLayout
+        android:id="@+id/me"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="@drawable/noenter"
+        android:layout_marginTop="16dp"> <!-- 控制间隔的属性 -->
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="关于我们"
+            android:minWidth="10dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:layout_marginEnd="4dp" />
+    </FrameLayout>
+
 </LinearLayout>

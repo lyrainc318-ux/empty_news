@@ -6,7 +6,6 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.example.empty_news.R;
 
 public class alice extends AppCompatActivity {
@@ -14,9 +13,13 @@ public class alice extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.alice);
+        setContentView(R.layout.ai);
 
         WebView webView = findViewById(R.id.webview);
+
+        // 禁止长按手势 - 新增代码开始
+        webView.setOnLongClickListener(v -> true);
+        // 禁止长按手势 - 新增代码结束
 
         // 启用JavaScript
         webView.getSettings().setJavaScriptEnabled(true);
@@ -25,7 +28,6 @@ public class alice extends AppCompatActivity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // 防止网页跳转到外部浏览器
                 view.loadUrl(request.getUrl().toString());
                 return true;
             }
@@ -42,7 +44,7 @@ public class alice extends AppCompatActivity {
     public void onBackPressed() {
         WebView webView = findViewById(R.id.webview);
         if (webView.canGoBack()) {
-            webView.goBack();  // 如果WebView有历史记录，则返回上一页
+            webView.goBack();
         } else {
             super.onBackPressed();
         }

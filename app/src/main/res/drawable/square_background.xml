@@ -1,5 +1,5 @@
 <!-- res/drawable/square_background.xml -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#000000" /> <!-- 背景颜色为黑色 -->
+    <solid android:color="#1AAD19" /> <!-- 背景颜色为黑色 -->
     <corners android:radius="8dp" /> <!-- 圆角效果 -->
 </shape>

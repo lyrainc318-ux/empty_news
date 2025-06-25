@@ -1,0 +1,8 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_local"
+        android:title="本地搜索" />
+    <item
+        android:id="@+id/menu_web"
+        android:title="网页搜索" />
+</menu>

@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="16dp">
+
+    <!-- 修改后的第二行带边框 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="讯报"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第三行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="积分"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第四行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="搜索"
+            android:layout_gravity="center"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/border_frame"
+            android:minHeight="40dp">
+
+            <TextView
+                android:id="@+id/textLine7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="LyraInc"
+                android:textSize="18sp" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="设备"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 修改后的第五行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Alice"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+        <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine9"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="NaiLong"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine10"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Pashpon"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine11"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Pashpon Plus"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine12"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="绘画"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine13"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小说"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine14"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="音乐"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine15"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="代码"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine16"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Video"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine17"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Story"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine18"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Music"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine19"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Photo"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine20"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小说阅读"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine21"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小说写作"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine22"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="圈子"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine23"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="短视频"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine24"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="ARC-STORE"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine25"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="硬件商店"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine26"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="新闻"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine27"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="笔记"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine28"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小说"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine29"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="代码"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine30"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="计算器"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine31"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Page"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine32"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="翻译"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine33"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="地图"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine34"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="软件商店"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine35"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="软件开发"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine36"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="虚拟机"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine37"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="直播"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine38"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="文档"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine39"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="天气"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine40"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="日程"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine41"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="Ipay"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine42"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="图片PS"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine43"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="外卖"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine44"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="小组件"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine45"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="表情包"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine46"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="封面制作"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine47"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="数字藏品"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine48"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="个性化"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine50"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="平台信息"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine51"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="日志记录"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine52"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="发布信息"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine53"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="联系我们"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine54"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="版本信息"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine55"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="获得更新"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine56"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="微信支持"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="15dp">
+
+        <TextView
+            android:id="@+id/textLine57"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="技术支持"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine59"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="设备信息"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/textLine58"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="pashpon"
+            android:textSize="18sp"
+            android:layout_gravity="bottom|center_horizontal" />
+
+</LinearLayout>
+</ScrollView>

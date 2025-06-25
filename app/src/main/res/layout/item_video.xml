@@ -12,7 +12,7 @@
         app:use_controller="false"
         app:show_buffering="never" />
 
-    <com.example.empty_news.VideoPlayer
+    <com.example.empty_news.video.VideoPlayer
         android:id="@+id/videoPlayer"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

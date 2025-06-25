@@ -1,73 +1,66 @@
 package com.example.empty_news;
 
-import android.graphics.Color;
-import android.os.Build;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.BuildConfig;
 
 public class more extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // 先设置主题再设置内容视图
-        setContentView(R.layout.more);
-
-        // 初始化状态栏设置
-        setupTransparentSystemBars();
+        setContentView(R.layout.pay);
 
         WebView webView = findViewById(R.id.webView);
-
-        // WebView 配置
         WebSettings webSettings = webView.getSettings();
         webSettings.setJavaScriptEnabled(true);
         webSettings.setDomStorageEnabled(true);
 
-        webView.setWebViewClient(new WebViewClient());
-        webView.loadUrl("file:///android_asset/about/index.html");
+        // 自定义WebViewClient处理链接跳转
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                return handleUrlLoading(url);
+            }
 
-        // 防止滚动条被系统栏覆盖
-        webView.setScrollBarStyle(WebView.SCROLLBARS_OUTSIDE_OVERLAY);
-    }
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleUrlLoading(url);
+            }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        // 确保每次界面恢复时保持全屏状态
-        hideSystemBars();
-    }
+            private boolean handleUrlLoading(String url) {
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    // WebView内部加载网页
+                    webView.loadUrl(url);
+                    return false; // WebView处理该URL
+                } else {
+                    // 其他协议通过系统处理
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                        startActivity(intent);
+                        return true; // 已由系统处理
+                    } catch (Exception e) {
+                        return false; // 处理异常情况
+                    }
+                }
+            }
+        });
 
-    private void setupTransparentSystemBars() {
-        // 设置状态栏透明（API 21+）
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            getWindow().setStatusBarColor(Color.TRANSPARENT);
-            getWindow().setNavigationBarColor(Color.TRANSPARENT);
-            getWindow().setDecorFitsSystemWindows(false);
+        webView.loadUrl("file:///android_asset/lycn/dodoc.html");
+
+        if (BuildConfig.DEBUG) {
+            WebView.setWebContentsDebuggingEnabled(true);
         }
-    }
 
-    private void hideSystemBars() {
-        View decorView = getWindow().getDecorView();
-        int uiOptions = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-        decorView.setSystemUiVisibility(uiOptions);
-    }
-
-    @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            hideSystemBars();
-        }
+        webView.setOnTouchListener((v, event) -> false);
     }
 
     @Override

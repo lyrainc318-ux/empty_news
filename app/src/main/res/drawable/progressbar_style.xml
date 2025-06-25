@@ -1,0 +1,21 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 灰色背景轨道 -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="#888888" />
+            <corners android:radius="0dp" /> <!-- 确保无圆角 -->
+        </shape>
+    </item>
+
+    <!-- 黑色进度部分 -->
+    <item android:id="@android:id/progress">
+        <scale
+            android:scaleWidth="100%"
+            android:scaleGravity="fill">
+            <shape android:shape="rectangle">
+                <solid android:color="#000000" />
+                <corners android:radius="0dp" /> <!-- 确保无圆角 -->
+            </shape>
+        </scale>
+    </item>
+</layer-list>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="et_link_title" type="id"/>
+    <item name="et_link_url" type="id"/>
+    <item name="btn_save_link" type="id"/>
+    <item name="btn_text" type="id"/>
+    <item name="btn_file" type="id"/>
+    <item name="btn_link" type="id"/>
+    <item name="title" type="id"/>
+    <item name="content" type="id"/>
+    <item name="timestamp" type="id"/>
+</resources>

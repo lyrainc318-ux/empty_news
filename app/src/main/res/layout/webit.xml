@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <!-- 修改后的第二行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/textLine2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="分类"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+    <!-- 底部居中文字 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/textLine8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="登录与注册"
+            android:textSize="18sp"
+            android:layout_marginEnd="32dp"/> <!-- 右侧间距32dp -->
+
+        <TextView
+            android:id="@+id/textLine6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="版权信息"
+            android:textSize="18sp"/>
+    </LinearLayout>
+
+</LinearLayout>

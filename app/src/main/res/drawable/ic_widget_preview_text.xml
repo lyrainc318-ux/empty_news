@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp"
+    android:height="110dp"
+    android:viewportWidth="250"
+    android:viewportHeight="110">
+
+    <!-- 背景 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0 0h250v110H0z"/>
+
+    <!-- 文字示例 -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M20 22h60v6H20z"/>  <!-- 标题 -->
+    <path
+        android:fillColor="#757575"
+        android:pathData="M20 38h160v4H20z"/> <!-- 内容线1 -->
+    <path
+        android:fillColor="#757575"
+        android:pathData="M20 46h140v4H20z"/> <!-- 内容线2 -->
+</vector>

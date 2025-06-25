@@ -27,7 +27,7 @@
 
     <!-- 添加"了解更多"的TextView，居中并放置在底部 -->
     <TextView
-        android:id="@+id/pa"
+        android:id="@+id/org"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="pashpon@qq.com"

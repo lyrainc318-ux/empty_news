@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="?android:attr/colorBackground">
+
+    <!-- 扫描按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_scan"
+        style="@style/ScanButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Scan QR Code"
+        app:icon="@drawable/ic_camera_alt_white_24dp"
+        app:iconTint="@color/button_text"
+        app:iconGravity="start"
+        app:iconPadding="8dp"/>
+
+    <!-- 相册按钮 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_gallery"
+        style="@style/ScanButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose from Gallery"
+        app:backgroundTint="@color/accent_color"
+        app:icon="@drawable/ic_photo_library_white_24dp"
+        app:iconTint="@color/button_text"
+        app:iconGravity="start"/>
+
+    <!-- 结果展示框 -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardElevation="4dp"
+        app:cardCornerRadius="8dp"
+        app:cardBackgroundColor="@color/result_bg"
+        android:layout_marginTop="16dp">
+
+        <TextView
+            android:id="@+id/tv_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:textColor="@android:color/black"
+            android:textSize="16sp"
+            android:lineSpacingExtra="4dp"
+            android:text="Scan result will show here..."/>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

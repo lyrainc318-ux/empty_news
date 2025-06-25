@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 第一个带边框区块 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="Film"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <!-- 第二个带边框区块 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="Video"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <!-- 第三个带边框区块 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="Story"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <!-- 第四个带边框区块 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="Music"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+        <!-- 第四个带边框区块 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:minHeight="40dp"
+            android:background="@drawable/border_frame"
+            android:layout_marginBottom="15dp">
+
+            <TextView
+                android:id="@+id/textLine12"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:text="Photo"
+                android:layout_gravity="center"/>
+        </FrameLayout>
+
+
+    </LinearLayout>
+</ScrollView>

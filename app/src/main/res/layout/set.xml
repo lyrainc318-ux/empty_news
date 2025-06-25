@@ -5,43 +5,48 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
+    android:background="@android:color/white"
     tools:ignore="ExtraText">
 
+    <!-- 修改后的第四行带边框 -->
     <FrameLayout
-        android:id="@+id/future"
         android:layout_width="match_parent"
         android:layout_height="70dp"
-        android:background="@drawable/noenter">
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
 
-        <Button
+        <TextView
+            android:id="@+id/unial"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="预览计划"
-            android:minWidth="10dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:textColor="@android:color/white"
-            android:textSize="20sp"
-            android:layout_marginEnd="4dp" />
-    </FrameLayout>
-
-    <FrameLayout
-        android:id="@+id/unial"
-        android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:background="@drawable/noenter"
-        android:layout_marginTop="16dp"> <!-- 控制间隔的属性 -->
-
-        <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:textSize="18sp"
             android:text="通用"
-            android:minWidth="10dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:textColor="@android:color/white"
-            android:textSize="20sp"
-            android:layout_marginEnd="4dp" />
+            android:layout_gravity="center"/>
     </FrameLayout>
 
+    <!-- 修改后的第四行带边框 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/cun"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="存储"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/oldpashpon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="pashpon"
+        android:textSize="18sp"
+        android:layout_gravity="bottom|center_horizontal" />
 </LinearLayout>
