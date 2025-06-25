@@ -43,7 +43,6 @@ public class TxtViewerActivity extends AppCompatActivity {
         setContentView(R.layout.activity_txt_viewer);
 
         TextView tvContent = findViewById(R.id.tvContent);
-        View btnClose = findViewById(R.id.btnClose);
 
         // 获取文件路径并读取内容
         String filePath = getIntent().getStringExtra("filePath");
@@ -51,9 +50,6 @@ public class TxtViewerActivity extends AppCompatActivity {
             String content = readTextFile(filePath);
             tvContent.setText(content);
         }
-
-        // 关闭按钮事件
-        btnClose.setOnClickListener(v -> finish());
     }
 
     private String readTextFile(String filePath) {

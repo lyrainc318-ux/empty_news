@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">OCEANS</string>
+    <string name="app_name">Rynx</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="欢迎来到首页">home</string>
@@ -63,11 +63,10 @@
 
     <string name="permission_guide_text">请开启文件访问权限：\n1. 点击下方按钮跳转设置\n2. 找到「权限」选项\n3. 启用「文件与媒体」权限</string>
     <string name="go_to_settings">立即跳转设置</string>
-
     <string name="image_item_desc">图片缩略图</string>
-
     <string name="video_thumbnail">视频缩略图</string>
-
     <string name="permission_required">需要权限</string>
-
+    <string name="ime_name">中文键盘</string>
+    <string name="subtype_generic">中文</string>
+    <string name="subtype_en">英文</string>
 </resources>

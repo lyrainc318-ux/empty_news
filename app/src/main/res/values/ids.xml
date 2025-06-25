@@ -9,4 +9,5 @@
     <item name="title" type="id"/>
     <item name="content" type="id"/>
     <item name="timestamp" type="id"/>
+    <item name="btn_test_ime" type="id" />
 </resources>

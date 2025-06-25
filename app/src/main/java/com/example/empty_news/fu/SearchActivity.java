@@ -15,7 +15,7 @@ import com.example.empty_news.R;
 import com.example.empty_news.profile.book;
 import com.example.empty_news.profile.future;
 import com.example.empty_news.profile.me;
-import com.example.empty_news.profile.pay;
+import com.example.empty_news.profile.settime.pay;
 import com.example.empty_news.profile.qudao;
 import com.example.empty_news.profile.set;
 import com.example.empty_news.profile.unial;

@@ -3,47 +3,38 @@ package com.example.empty_news.boot;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.empty_news.R;
-import com.example.empty_news.a.six;
-import com.example.empty_news.a.start;
-import com.example.empty_news.kit.kit;
-import com.example.empty_news.kit.notice;
 import com.example.empty_news.more;
 import com.example.empty_news.newmess.NotificationActivity;
 import com.example.empty_news.player.mp;
 
 public class boot extends AppCompatActivity {
-    private Handler handler;
-    private boolean hasClicked = false;
-    private static final int AUTO_JUMP_DELAY = 3000;
-
-    private final Runnable autoJumpRunnable = new Runnable() {
-        @Override
-        public void run() {
-            if (!hasClicked) {
-                navigateToMore();
-            }
-        }
-    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // 1. 首先调用父类的 onCreate，确保初始化流程开始
+        super.onCreate(savedInstanceState);
+
+        // 2. 然后处理是否为任务根的逻辑
         if (!isTaskRoot() && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)) {
             finish();
-            return;
+            return; // 如果是重复启动，则在此处结束
         }
-        super.onCreate(savedInstanceState);
+
+        // 3. 只有在确认是正确的启动后，才设置布局和初始化
         setContentView(R.layout.activity_locked);
 
         initViews();
-        setupAutoJump();
-        handleFileIntent(getIntent());  // 新增文件意图处理
+        handleFileIntent(getIntent());  // 处理文件意图
+
+        // ⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇⬇
+        // 立即跳转，不等待3秒
+        navigateToMore(); // 或者其他你希望默认跳转的页面方法
+        // ⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆⬆
     }
 
     private void initViews() {
@@ -51,20 +42,16 @@ public class boot extends AppCompatActivity {
         View lyraButton = findViewById(R.id.lyra);
         if (lyraButton != null) {
             lyraButton.setOnClickListener(v -> {
-                hasClicked = true;
-                handler.removeCallbacks(autoJumpRunnable);
                 navigateToStart();
             });
         } else {
             Log.e("BootActivity", "Lyra button not found!");
         }
 
-// Pashpon 按钮点击处理
+        // Pashpon 按钮点击处理
         View pashponButton = findViewById(R.id.pashpon);
         if (pashponButton != null) {
             pashponButton.setOnClickListener(v -> {
-                hasClicked = true; // 标记已点击
-                handler.removeCallbacks(autoJumpRunnable); // 移除自动跳转任务
                 navigateToGemini();
             });
         } else {
@@ -74,33 +61,20 @@ public class boot extends AppCompatActivity {
         // 图片点击处理
         ImageView lockedImage = findViewById(R.id.lockedImage);
         lockedImage.setOnClickListener(v -> {
-            hasClicked = true;
-            handler.removeCallbacks(autoJumpRunnable);
             navigateToNotification();
         });
     }
 
     private void navigateToGemini() {
-        startActivity(new Intent(this, com.example.empty_news.a.start.class)); // 确保包路径正确
+        startActivity(new Intent(this, com.example.empty_news.a.start.class));
         finishWithTransition();
     }
 
-    private void setupAutoJump() {
-        handler = new Handler();
-        handler.postDelayed(autoJumpRunnable, AUTO_JUMP_DELAY);
-    }
-
-    // boot.java
     private void handleFileIntent(Intent intent) {
         Uri fileUri = intent.getData();
         if (fileUri != null && isAudioFile(fileUri)) {
-            hasClicked = true;
-            handler.removeCallbacks(autoJumpRunnable);
-
             // 直接跳转播放页的新方法
             mp.launchWithUri(this, fileUri);
-
-            // 关闭启动页
             if (isTaskRoot()) {
                 finish();
             }
@@ -121,7 +95,7 @@ public class boot extends AppCompatActivity {
 
     // 导航方法保持不变
     private void navigateToStart() {
-        startActivity(new Intent(this, com.example.empty_news.restart.restart.class));
+        startActivity(new Intent(this, com.example.empty_news.desktop.dwm.class));
         finishWithTransition();
     }
 
@@ -141,15 +115,7 @@ public class boot extends AppCompatActivity {
     }
 
     @Override
-    protected void onPause() {
-        super.onPause();
-        handler.removeCallbacks(autoJumpRunnable);
-    }
-
-    @Override
     protected void onDestroy() {
         super.onDestroy();
-        handler.removeCallbacksAndMessages(null);
-        handler = null;
     }
 }

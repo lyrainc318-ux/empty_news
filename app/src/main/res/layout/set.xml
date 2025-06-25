@@ -8,7 +8,6 @@
     android:background="@android:color/white"
     tools:ignore="ExtraText">
 
-    <!-- 修改后的第四行带边框 -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -17,15 +16,14 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/unial"
+            android:id="@+id/threever"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="18sp"
-            android:text="通用"
+            android:text="旧版3"
             android:layout_gravity="center"/>
     </FrameLayout>
 
-    <!-- 修改后的第四行带边框 -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -34,19 +32,77 @@
         android:layout_marginBottom="8dp">
 
         <TextView
-            android:id="@+id/cun"
+            android:id="@+id/vers"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="18sp"
-            android:text="存储"
+            android:text="旧版2"
             android:layout_gravity="center"/>
     </FrameLayout>
 
-    <TextView
-        android:id="@+id/oldpashpon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="pashpon"
-        android:textSize="18sp"
-        android:layout_gravity="bottom|center_horizontal" />
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/oldpashpon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="旧版1"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/jianpan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="键盘"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/files"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="私有文件"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:minHeight="40dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/video"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="视频背景"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+
 </LinearLayout>

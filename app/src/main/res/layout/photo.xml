@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 外层改用ConstraintLayout，方便固定预览区域比例 -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <!-- 预览区域（核心修改：固定830:1175比例） -->
+    <FrameLayout
+        android:id="@+id/previewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        app:layout_constraintDimensionRatio="830:1175"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+    <!-- 背景图片 -->
+    <ImageView
+        android:id="@+id/ivBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"/>  <!-- 按比例填充，可能裁剪边缘 -->
+
+    <!-- 书名容器 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="3"
+            android:shadowColor="#80000000"
+            android:shadowRadius="4"
+            android:textColor="#FFFFFF"
+            android:textSize="48sp"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- 作者名（底部居中） -->
+    <TextView
+        android:id="@+id/tvAuthor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:padding="12dp"
+        android:shadowColor="#80000000"
+        android:shadowRadius="4"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp" />
+
+    <!-- LOGO（左上角） -->
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="160dp"
+        android:layout_height="51dp"
+        android:layout_gravity="start|top"
+        android:layout_margin="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo"
+        android:clickable="true"
+        android:focusable="true"/>
+</FrameLayout>
+
+    <!-- 控制区域（保持不变） -->
+<ScrollView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="16dp"
+app:layout_constraintTop_toBottomOf="@id/previewContainer">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- 书名输入 -->
+    <EditText
+        android:id="@+id/etTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="输入书名"
+        android:layout_marginTop="8dp"/>
+
+    <!-- 作者输入 -->
+    <EditText
+        android:id="@+id/etAuthor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="输入作者"
+        android:layout_marginTop="8dp"/>
+
+    <!-- 选择图片按钮 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/btnSelectBackground"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="选择图片"
+            android:textSize="18sp"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- 下载按钮 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:background="@drawable/border_frame"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="下载"
+            android:textSize="18sp"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+</LinearLayout>
+</ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,23 +4,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.empty_news.MainActivity;
 import com.example.empty_news.R;
 import com.example.empty_news.a.news;
 import com.example.empty_news.a.qita;
 import com.example.empty_news.ai.list;
-import com.example.empty_news.bottomline.HotFragment;
 import com.example.empty_news.fu.club;
-import com.example.empty_news.fu.group;
-import com.example.empty_news.kit.notice;
-import com.example.empty_news.org.sao;
-import com.example.empty_news.source.bang;
-import com.example.empty_news.source.so;
-import com.example.empty_news.video.video;
+import com.example.empty_news.profile.settime.pay;
 
 public class web extends AppCompatActivity {
     @Override
@@ -166,7 +158,7 @@ public class web extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     // 跳转到 AccountActivity
-                    Intent intent = new Intent(web.this, com.example.empty_news.profile.pay.class);
+                    Intent intent = new Intent(web.this, pay.class);
                     startActivity(intent);
                 }
             });

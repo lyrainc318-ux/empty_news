@@ -3,21 +3,36 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_MEDIA_FILES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- 保留第一个 -->
+    <!-- <uses-permission android:name="android.permission.READ_CONTACTS" /> 删除这个 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> <!-- 保留第一个 -->
+    <!-- <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> 删除这个 -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- 保留第一个 -->
+    <!-- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> 删除这个 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.CAMERA" /> <!-- 保留第一个 -->
+    <!-- <uses-permission android:name="android.permission.CAMERA" /> 删除这个 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" /> <!-- Android 8.0+ 安装APK权限 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /> <!-- Android 11+ 查询所有包权限 (可选，但有助于更全面地扫描) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" /> <!-- Android 12+ (API 31+) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" /> <!-- Android 12以下 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
     <uses-permission
         android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
         tools:ignore="ScopedStorage" />
@@ -30,25 +45,141 @@
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/oceans"
+        android:icon="@drawable/snapgreen"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:roundIcon="@drawable/oceans"
+        android:roundIcon="@drawable/snapgreen"
         android:supportsRtl="true"
         android:theme="@style/Theme.Emptynews"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name=".add.DeviceInfoActivity"
-            android:theme="@style/AppTheme"
-
-            android:exported="false" />
+            android:name=".system.softstore"
+            android:exported="false"
+            android:theme="@style/AppTheme"/>
         <activity
-            android:name=".add.HtmlViewerActivity"
+            android:name=".system.apk"
             android:exported="false"
             android:theme="@style/AppTheme" />
         <activity
+            android:name=".system.video"
+            android:exported="false" />
+        <activity
+            android:name=".newrestart.newrestart"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".profile.settime.NotificationReceiver"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".profile.settime.AdvancedOptionsActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <service
+            android:name=".system.background.VideoWallpaperService"
+            android:exported="true"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/video_wallpaper" />
+        </service> <!-- 输入法服务 -->
+        <service
+            android:name=".chinese.ChineseInputMethodService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+        <activity
+            android:name=".add.ShortcutActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".system.background.VideoWallpaperSettingsActivity"
+            android:exported="true" />
+        <activity
+            android:name=".system.background.background"
+            android:exported="true"
+            android:theme="@style/AppTheme" /> <!-- 其余 Activity 声明保持不变 -->
+        <activity
+            android:name=".system.files"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".system.calendar"
+            android:exported="true"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".secret.secret"
+            android:exported="false" />
+        <activity
+            android:name=".newfits.newfits"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".desktop.keys"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".chinese.chinese"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".tencent.doc"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".desktop.dwm"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".html.FileBrowserActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".yulan.HtmlViewerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".yulan.yulan"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".python.PythonRunnerActivity"
+            android:exported="false" />
+        <activity
+            android:name=".add.DeviceInfoActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
+            android:name=".add.HtmlViewerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+        <activity
             android:name=".add.TxtViewerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
@@ -57,12 +188,14 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.jishu"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
             android:name=".add.weixin"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
             android:name=".add.update"
             android:exported="false"
@@ -81,9 +214,8 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.rizhi"
-            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/Theme.FullScreen" />
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".add.map"
             android:configChanges="orientation|screenSize|keyboardHidden"
@@ -107,7 +239,7 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.xiaozujian"
-            android:exported="false"
+            android:exported="true"
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.waimai"
@@ -151,8 +283,9 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.trans"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
             android:name=".add.page"
             android:exported="false"
@@ -219,8 +352,9 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".add.search"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/Theme.FullScreen" />
         <activity
             android:name=".add.xunbao"
             android:configChanges="orientation|screenSize|keyboardHidden"
@@ -236,11 +370,9 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".webkitphoto.ImageGalleryActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkitphoto.ImageGalleryActivity.java"
-            android:exported="false" />
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
             android:name=".webkit.music"
             android:exported="false"
@@ -268,14 +400,15 @@
         <activity
             android:name=".gif.gif"
             android:exported="false"
-            android:theme="@style/AppTheme" /> <!-- 主Activity -->
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".little.main"
             android:exported="true"
-            android:theme="@style/AppTheme" /> <!-- 小组件类型选择 -->
-        <activity android:name=".little.WidgetTypeSelectionActivity" /> <!-- 文字编辑 -->
-        <activity android:name=".little.EditTextWidgetActivity" /> <!-- 链接编辑 -->
-        <activity android:name=".little.EditLinkActivity" /> <!-- 小组件Provider -->
+            android:theme="@style/AppTheme" />
+        <activity android:name=".little.WidgetTypeSelectionActivity" />
+        <activity android:name=".little.EditTextWidgetActivity" />
+        <activity android:name=".little.EditLinkActivity" />
+
         <receiver
             android:name=".little.TextWidgetProvider"
             android:exported="true">
@@ -291,7 +424,7 @@
         <activity
             android:name=".a.lycn"
             android:exported="true"
-            android:theme="@style/AppTheme" /> <!-- 统一播放入口 Activity -->
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".player.mp"
             android:exported="true"
@@ -333,7 +466,7 @@
         <activity
             android:name=".a.writer.twelve"
             android:exported="false"
-            android:theme="@style/AppTheme" /> <!-- 启动页配置（主入口） -->
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".boot.boot"
             android:exported="true"
@@ -355,7 +488,6 @@
                 <data android:scheme="file" />
             </intent-filter>
 
-            <!-- 关联静态快捷方式 -->
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/static_shortcuts" />
@@ -370,10 +502,6 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".kit.search"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".ai.ceshi"
             android:exported="false"
             android:theme="@style/AppTheme" />
         <activity
@@ -402,18 +530,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <!-- 通用文本文件类型 -->
                 <data
                     android:host="TODO"
                     android:mimeType="text/plain" />
-
-                <!-- 覆盖所有可能的URI方案 -->
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:pathPattern=".*\\.txt" />
             </intent-filter>
-
-            <!-- 可选：添加OPEN_DOCUMENT过滤器提升系统文件选择器优先级 -->
             <intent-filter>
                 <action android:name="android.intent.action.OPEN_DOCUMENT" />
 
@@ -510,10 +633,14 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".a.start"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/AppTheme" />
         <activity
             android:name=".profile.cun"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".MainActivity"
             android:exported="false"
             android:theme="@style/AppTheme" />
         <activity
@@ -627,8 +754,9 @@
             android:theme="@style/AppTheme" />
         <activity
             android:name=".more"
+            android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
         <activity
             android:name=".pa.pa"
             android:exported="false"
@@ -704,36 +832,14 @@
             android:name=".profile.down"
             android:exported="false" />
         <activity
-            android:name=".profile.pay"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:name=".profile.settime.pay"
             android:exported="false"
-            android:theme="@style/Theme.FullScreen" />
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".profile.set"
             android:exported="false"
             android:theme="@style/AppTheme" />
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:theme="@style/AppTheme" /> <!-- 正确放置的 FileProvider -->
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

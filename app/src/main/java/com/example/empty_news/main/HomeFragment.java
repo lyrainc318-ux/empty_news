@@ -6,14 +6,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.empty_news.bottomline.FragmentAdapter;
 import com.example.empty_news.R;
 import com.google.android.material.tabs.TabLayout;
-
-import java.util.Objects;
 
 public class HomeFragment extends Fragment {
 
@@ -27,7 +29,6 @@ public class HomeFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // 如果需要自定义布局，才会使用 onCreateView
     }
 
     @Override
@@ -35,26 +36,25 @@ public class HomeFragment extends Fragment {
         // 通过布局绑定界面
         View rootView = inflater.inflate(R.layout.fragment_home, container, false);
 
-        // 获取根视图并设置全屏模式
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // 对于 Android 11 及以上版本，使用 WindowInsets 进行设置
-            rootView.setOnApplyWindowInsetsListener((v, insets) -> {
-                // 隐藏顶部状态栏
-                v.setPadding(0, 0, 0, 0);
-                return insets.consumeSystemWindowInsets();
-            });
-        } else {
-            // 对于低版本 Android，使用常规的全屏模式
-            View decorView = Objects.requireNonNull(getActivity()).getWindow().getDecorView();
-            int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
-            decorView.setSystemUiVisibility(uiOptions);
-        }
+        // 初始化视图
+        initViews(rootView);
 
+        // 设置ViewPager和TabLayout
+        setupViewPagerAndTabs();
+
+        return rootView;
+    }
+
+    private void initViews(View rootView) {
         tabLayout = rootView.findViewById(R.id.tab_layout);
         viewPager = rootView.findViewById(R.id.view_pager);
+    }
+
+    private void setupViewPagerAndTabs() {
+        if (tabLayout == null || viewPager == null) return;
 
         // 设置 ViewPager2 的适配器
-        FragmentAdapter fragmentAdapter = new FragmentAdapter(getActivity());
+        FragmentAdapter fragmentAdapter = new FragmentAdapter(this);
         viewPager.setAdapter(fragmentAdapter);
 
         // TabLayout 与 ViewPager2 联动
@@ -78,7 +78,16 @@ public class HomeFragment extends Fragment {
                 tabLayout.selectTab(tabLayout.getTabAt(position));
             }
         });
+    }
 
-        return rootView;
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // 处理Window Insets
+        ViewCompat.setOnApplyWindowInsetsListener(view, (v, insets) -> {
+            // 如果需要处理状态栏Insets，可以在这里处理
+            return insets;
+        });
     }
 }

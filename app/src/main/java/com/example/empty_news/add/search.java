@@ -1,51 +1,98 @@
 package com.example.empty_news.add;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import androidx.appcompat.app.AppCompatActivity;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 
-import com.android.volley.BuildConfig;
-import com.example.empty_news.R;
+public class search extends Activity {
 
-public class search extends AppCompatActivity {
+    private EditText searchEditText;
+    private int touchCount = 0;
+    private Runnable resetTouchCountRunnable = new Runnable() {
+        @Override
+        public void run() {
+            touchCount = 0;
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.pay);
 
-        WebView webView = findViewById(R.id.webView);
+        // 创建主布局容器
+        FrameLayout container = new FrameLayout(this);
+        container.setBackgroundColor(Color.WHITE);
 
-        // 启用JavaScript
-        WebSettings webSettings = webView.getSettings();
-        webSettings.setJavaScriptEnabled(true);  // 启用 JavaScript
-        webSettings.setDomStorageEnabled(true);  // 启用 localStorage 支持
+        // 创建搜索输入框
+        searchEditText = new EditText(this);
+        searchEditText.setHint("输入搜索内容");
 
-        // 确保链接在WebView内打开
-        webView.setWebViewClient(new WebViewClient());
+        // 使用GradientDrawable设置圆角边框
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.RECTANGLE);
+        drawable.setColor(Color.WHITE); // 背景颜色
+        drawable.setCornerRadius(20); // 设置圆角半径
+        drawable.setStroke(4, 0xFFD3D3D3); // 设置边框宽度和颜色 (2px宽度，浅灰色)
+        searchEditText.setBackground(drawable);
 
-        // 加载本地HTML文件
-        webView.loadUrl("file:///android_asset/lycn/newkit/search.html");
+        searchEditText.setPadding(32, 32, 32, 32); // 将内边距的上下部分增加一倍
 
-        // 启用 WebView 调试功能（仅在调试时使用）
-        if (BuildConfig.DEBUG) {
-            WebView.setWebContentsDebuggingEnabled(true);
-        }
+        // 计算输入框宽度 (屏幕宽度的四分之三)
+        int screenWidth = getResources().getDisplayMetrics().widthPixels;
+        int inputWidth = (int) (screenWidth * 0.75f);
 
-        // 确保触摸事件传递给 WebView
-        webView.setOnTouchListener((v, event) -> false);  // 让 WebView 处理触摸事件
+        // 设置布局参数，将输入框放在容器中央 - 高度设置为固定值并增加一倍
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                inputWidth,
+                120  // 原来使用 WRAP_CONTENT，现在设置为固定高度，比如120dp
+        );
+        params.gravity = android.view.Gravity.CENTER; // 设置为中央对齐
+        searchEditText.setLayoutParams(params);
+
+        // 添加输入框到容器
+        container.addView(searchEditText);
+
+        // 设置容器的触摸事件监听器用于双击检测
+        container.setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                    touchCount++;
+                    if (touchCount == 1) {
+                        // 首次点击，启动延迟重置计数器
+                        container.removeCallbacks(resetTouchCountRunnable);
+                        container.postDelayed(resetTouchCountRunnable, 400); // 400ms内为双击时间窗口
+                    } else if (touchCount == 2) {
+                        // 第二次点击在时间窗口内，执行搜索
+                        container.removeCallbacks(resetTouchCountRunnable);
+                        performSearch();
+                        touchCount = 0; // 重置计数器
+                    }
+                }
+                return true; // 消费事件以防止EditText失去焦点
+            }
+        });
+
+        // 设置视图为容器
+        setContentView(container);
     }
 
-    // 处理返回键，允许网页回退
-    @Override
-    public void onBackPressed() {
-        WebView webView = findViewById(R.id.webView);
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
+    private void performSearch() {
+        String query = searchEditText.getText().toString().trim();
+        if (!TextUtils.isEmpty(query)) {
+            // 构造必应搜索URL
+            String searchUrl = "https://www.bing.com/search?q=" + Uri.encode(query);
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(searchUrl));
+            startActivity(intent);
         }
     }
 }

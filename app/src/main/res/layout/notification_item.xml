@@ -1,0 +1,32 @@
+<!-- notification_item.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@android:color/white"
+    android:padding="8dp">
+
+    <!-- 标题 -->
+    <TextView
+        android:id="@+id/text_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="16sp"
+    android:textStyle="bold"/>
+
+    <!-- 内容 -->
+    <TextView
+        android:id="@+id/text_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="14sp"/>
+
+    <!-- 时间 -->
+    <TextView
+        android:id="@+id/text_timestamp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:textSize="12sp"/>
+
+</LinearLayout>

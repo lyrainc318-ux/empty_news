@@ -2,12 +2,13 @@ package com.example.empty_news.bottomline;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
+
+import com.example.empty_news.main.HomeFragment;
 
 public class FragmentAdapter extends FragmentStateAdapter {
 
-    public FragmentAdapter(@NonNull FragmentActivity fragmentActivity) {
+    public FragmentAdapter(@NonNull HomeFragment fragmentActivity) {
         super(fragmentActivity);
     }
 

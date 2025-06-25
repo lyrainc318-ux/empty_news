@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "969108583845",
+    "project_id": "pashpon-59a6c",
+    "storage_bucket": "pashpon-59a6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969108583845:android:b1a7a421457034f7bf644c",
+        "android_client_info": {
+          "package_name": "com.example.empty_news"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDlb74OCF-VQD3eV0E40eZvQKrReWHF23I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

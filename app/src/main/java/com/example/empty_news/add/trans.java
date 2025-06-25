@@ -1,47 +1,60 @@
 package com.example.empty_news.add;
 
+import android.app.Activity;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.LinearLayout;
 
-import com.android.volley.BuildConfig;
-import com.example.empty_news.R;
+public class trans extends Activity {
 
-public class trans extends AppCompatActivity {
+    private WebView webView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.pay);
 
-        WebView webView = findViewById(R.id.webView);
+        // 创建主布局
+        LinearLayout layout = new LinearLayout(this);
+        layout.setBackgroundColor(Color.WHITE); // 设置背景为白色
+        layout.setOrientation(LinearLayout.VERTICAL);
 
-        // 启用JavaScript
+        // 创建 WebView
+        webView = new WebView(this);
+
+        // 设置 WebView 参数
         WebSettings webSettings = webView.getSettings();
-        webSettings.setJavaScriptEnabled(true);  // 启用 JavaScript
-        webSettings.setDomStorageEnabled(true);  // 启用 localStorage 支持
+        webSettings.setJavaScriptEnabled(true); // 启用 JavaScript
+        webSettings.setDomStorageEnabled(true);  // 启用 DOM Storage
+        webSettings.setSupportZoom(true);        // 支持缩放
+        webSettings.setBuiltInZoomControls(true);
+        webSettings.setDisplayZoomControls(false); // 隐藏缩放控制按钮
 
-        // 确保链接在WebView内打开
+        // 设置 WebViewClient 以在当前 WebView 中加载页面
         webView.setWebViewClient(new WebViewClient());
 
-        // 加载本地HTML文件
-        webView.loadUrl("file:///android_asset/lycn/inr.html");
+        // 设置 WebView 在布局中的参数
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.MATCH_PARENT
+        );
+        webView.setLayoutParams(params);
 
-        // 启用 WebView 调试功能（仅在调试时使用）
-        if (BuildConfig.DEBUG) {
-            WebView.setWebContentsDebuggingEnabled(true);
-        }
+        // 将 WebView 添加到主布局
+        layout.addView(webView);
 
-        // 确保触摸事件传递给 WebView
-        webView.setOnTouchListener((v, event) -> false);  // 让 WebView 处理触摸事件
+        // 设置主布局为 Activity 的内容视图
+        setContentView(layout);
+
+        // 加载指定的网页
+        webView.loadUrl("https://cn.bing.com/translator");
     }
 
-    // 处理返回键，允许网页回退
+    // 处理 WebView 中的回退键
     @Override
     public void onBackPressed() {
-        WebView webView = findViewById(R.id.webView);
         if (webView.canGoBack()) {
             webView.goBack();
         } else {

@@ -9,9 +9,7 @@ import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
 
 import com.example.empty_news.R;
-import com.example.empty_news.profile.pay;
 import com.example.empty_news.profile.qudao;
-import com.example.empty_news.profile.set;
 
 public class ProfileFragment extends Fragment {
 
@@ -24,19 +22,6 @@ public class ProfileFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
-
-        // 查找id为set的控件
-        View setButton = view.findViewById(R.id.set);
-
-        // 设置点击事件
-        setButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 跳转到 SetActivity
-                Intent intent = new Intent(getActivity(), set.class);
-                startActivity(intent);
-            }
-        });
 
         // 查找id为star的控件
         View qudaoButton = view.findViewById(R.id.qudao);

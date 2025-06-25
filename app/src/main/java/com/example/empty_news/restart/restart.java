@@ -12,7 +12,6 @@ import com.example.empty_news.add.code;
 import com.example.empty_news.add.huihua;
 import com.example.empty_news.add.music;
 import com.example.empty_news.add.photo;
-import com.example.empty_news.add.rizhi;
 import com.example.empty_news.add.shebei;
 import com.example.empty_news.add.story;
 import com.example.empty_news.add.video;
@@ -27,7 +26,7 @@ import com.example.empty_news.ai.alice;
 import com.example.empty_news.ai.ceshi;
 import com.example.empty_news.ai.inc;
 import com.example.empty_news.ai.nai;
-import com.example.empty_news.profile.pay;
+import com.example.empty_news.profile.settime.pay;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -85,13 +84,14 @@ public class restart extends AppCompatActivity {
         put(R.id.textLine50, com.example.empty_news.add.pingtai.class);
         put(R.id.textLine51, com.example.empty_news.add.rizhi.class);
         put(R.id.textLine52, com.example.empty_news.add.fabu.class);
-        put(R.id.textLine53, com.example.empty_news.add.link.class);
+        put(R.id.textLine53, com.example.empty_news.a.link.class);
         put(R.id.textLine54, com.example.empty_news.add.version.class);
         put(R.id.textLine55, com.example.empty_news.add.update.class);
         put(R.id.textLine56, com.example.empty_news.add.weixin.class);
         put(R.id.textLine57, com.example.empty_news.add.FileBrowserActivity.class);
         put(R.id.textLine58, com.example.empty_news.profile.set.class);
         put(R.id.textLine59, com.example.empty_news.add.DeviceInfoActivity.class);
+        put(R.id.textLine60, com.example.empty_news.newfits.newfits.class);
     }};
 
     @Override

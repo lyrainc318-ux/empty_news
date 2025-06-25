@@ -8,4 +8,13 @@
     <color name="result_bg">#F5F5F5</color>
     <color name="button_text">#FFFFFF</color>
     <color name="custom_blue">#4d8ce3</color>
+
+    <!-- 磨砂背景颜色 -->
+    <color name="dialog_background">#80000000</color> <!-- 50% 透明度的黑色 -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color> <!-- 70% 透明度的白色 -->
+
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
 </resources>

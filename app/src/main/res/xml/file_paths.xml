@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<paths>
-    <external-files-path name="my_images" path="."/>
-    <cache-path name="my_cache" path="."/>
-    <files-path name="videos" path="videos/"/>
-    <cache-path name="cache" path="/" />
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Expose external files directory -->
+    <external-files-path name="my_images" path="." />
+    <!-- Expose cache directory -->
+    <cache-path name="my_cache" path="." />
+    <!-- Expose a specific "videos" subdirectory within the app's private files -->
+    <files-path name="videos" path="videos/" />
+    <!-- Expose external storage root (use cautiously) -->
+    <external-path name="external_files" path="." />
+    <!-- Expose a specific subdirectory within the cache (example: if you have a specific cache folder for files) -->
+    <!-- <cache-path name="specific_cache" path="specific_subfolder/" /> -->
 </paths>

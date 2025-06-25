@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 背景 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#07C160" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+
+    <!-- 主气泡 -->
+    <item
+        android:left="15dp"
+        android:top="10dp"
+        android:right="15dp"
+        android:bottom="30dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- 次气泡 -->
+    <item
+        android:left="40dp"
+        android:top="40dp"
+        android:right="5dp"
+        android:bottom="10dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- 左眼 -->
+    <item
+        android:left="30dp"
+        android:top="25dp"
+        android:right="60dp"
+        android:bottom="60dp">
+        <shape android:shape="oval">
+            <solid android:color="#07C160" />
+        </shape>
+    </item>
+
+    <!-- 右眼 -->
+    <item
+        android:left="60dp"
+        android:top="25dp"
+        android:right="30dp"
+        android:bottom="60dp">
+        <shape android:shape="oval">
+            <solid android:color="#07C160" />
+        </shape>
+    </item>
+
+    <!-- 主气泡嘴巴 -->
+    <item
+        android:left="25dp"
+        android:top="45dp"
+        android:right="25dp"
+        android:bottom="40dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#07C160" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+
+    <!-- 次气泡左眼 -->
+    <item
+        android:left="55dp"
+        android:top="50dp"
+        android:right="35dp"
+        android:bottom="35dp">
+        <shape android:shape="oval">
+            <solid android:color="#07C160" />
+        </shape>
+    </item>
+
+    <!-- 次气泡右眼 -->
+    <item
+        android:left="70dp"
+        android:top="50dp"
+        android:right="20dp"
+        android:bottom="35dp">
+        <shape android:shape="oval">
+            <solid android:color="#07C160" />
+        </shape>
+    </item>
+
+    <!-- 次气泡嘴巴 -->
+    <item
+        android:left="55dp"
+        android:top="60dp"
+        android:right="15dp"
+        android:bottom="25dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#07C160" />
+            <corners android:radius="5dp" />
+        </shape>
+    </item>
+</layer-list>

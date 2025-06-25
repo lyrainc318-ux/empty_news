@@ -1,47 +1,58 @@
 package com.example.empty_news.add;
 
+import android.app.Activity;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import androidx.appcompat.app.AppCompatActivity;
+import android.widget.LinearLayout;
 
-import com.android.volley.BuildConfig;
-import com.example.empty_news.R;
+public class zhibo extends Activity {
 
-public class zhibo extends AppCompatActivity {
+    private WebView webView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.pay);
 
-        WebView webView = findViewById(R.id.webView);
+        // 创建主布局
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setBackgroundColor(Color.WHITE);
 
-        // 启用JavaScript
+        // 创建 WebView
+        webView = new WebView(this);
+
+        // 设置 WebView 参数
         WebSettings webSettings = webView.getSettings();
-        webSettings.setJavaScriptEnabled(true);  // 启用 JavaScript
-        webSettings.setDomStorageEnabled(true);  // 启用 localStorage 支持
+        webSettings.setJavaScriptEnabled(true);
+        webSettings.setDomStorageEnabled(true);
+        webSettings.setSupportZoom(true);
+        webSettings.setBuiltInZoomControls(true);
+        webSettings.setDisplayZoomControls(false);
 
-        // 确保链接在WebView内打开
+        // 设置 WebViewClient 以在应用内加载页面
         webView.setWebViewClient(new WebViewClient());
 
-        // 加载本地HTML文件
-        webView.loadUrl("file:///android_asset/lycn/zhibo.html");
+        // 设置布局参数并添加到主布局
+        webView.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT, 1));
 
-        // 启用 WebView 调试功能（仅在调试时使用）
-        if (BuildConfig.DEBUG) {
-            WebView.setWebContentsDebuggingEnabled(true);
-        }
+        layout.addView(webView);
 
-        // 确保触摸事件传递给 WebView
-        webView.setOnTouchListener((v, event) -> false);  // 让 WebView 处理触摸事件
+        // 加载网页
+        webView.loadUrl("https://tv.cctv.com/live/m/index.shtml?spm=C28340.PImrkkn9UZ9h.EBXZIVMT3VYa.2");
+
+        // 设置主布局为内容视图
+        setContentView(layout);
     }
 
-    // 处理返回键，允许网页回退
     @Override
     public void onBackPressed() {
-        WebView webView = findViewById(R.id.webView);
         if (webView.canGoBack()) {
             webView.goBack();
         } else {
