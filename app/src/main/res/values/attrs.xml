@@ -1,0 +1,10 @@
+<resources>
+    <!-- 独立属性定义 -->
+    <attr name="one" format="string" /> <!-- 独立定义 -->
+
+    <!-- 如果某个自定义View需要使用这个属性 -->
+    <declare-styleable name="SomeCustomViewUsingAttr123">
+        <attr name="one" /> <!-- 注意：这里没有 format，只是引用上面定义的属性 -->
+        <!-- ... other attrs for this view ... -->
+    </declare-styleable>
+</resources>

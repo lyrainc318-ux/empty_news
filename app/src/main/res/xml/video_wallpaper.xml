@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/xml/video_wallpaper.xml -->
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:thumbnail="@drawable/e"
+    android:description="@string/app_name"
+    android:settingsActivity="com.example.empty_news.system.background.VideoWallpaperSettingsActivity" /> <!-- 指向你的设置 Activity -->

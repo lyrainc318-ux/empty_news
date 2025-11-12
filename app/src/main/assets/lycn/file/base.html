@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Persistent Video Player</title>
+<style>
+    /* 设置网页背景和文本颜色 */
+    body {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      font-family: Arial, sans-serif;
+    }
+
+    /* 全屏背景视频样式 */
+    #videoPlayer {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* 搜索区域包装容器 */
+    .search-wrapper {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      z-index: 1000; /* 确保搜索框始终在最上层 */
+      width: 420px;
+      height: 60px;
+    }
+
+    /* 搜索框背景视频样式 */
+    #searchBgVideo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      border-radius: 15px;
+    }
+
+    /* 搜索容器样式 */
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+    }
+
+    /* 搜索栏样式 */
+    .search-bar {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      padding: 10px 20px;
+      font-size: 1em;
+      color: white;
+      border: none;
+      outline: none;
+      transition: background 0.5s, color 0.5s;
+      background: transparent;
+      position: relative;
+      z-index: 4;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    /* 进度条样式 */
+    .progress-bar {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      overflow: hidden;
+      display: none;
+      z-index: 20;
+    }
+
+    .progress {
+      height: 100%;
+      background: white;
+      width: 0;
+      transition: width 0.1s;
+    }
+
+    /* iframe 样式 - 全屏显示 */
+    iframe {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      border: none;
+      z-index: 10; /* 位于视频之上，搜索框之下 */
+      display: none;
+    }
+
+    /* XScn AI 透明弹窗样式 */
+    .xscn-ai-popup {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      z-index: 1000; /* 与搜索框同级 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 40px;
+      font-size: 1em;
+      color: white;
+      transition: all 0.3s;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .xscn-ai-popup:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* 搜索框文本样式 */
+    .search-bar::placeholder {
+        color: white;
+        opacity: 1;
+    }
+
+    .search-bar::-ms-input-placeholder {
+        color: white;
+    }
+
+    .search-bar-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: auto; /* 确保可以响应点击 */
+        z-index: 5;
+        color: white;
+        font-size: 1em;
+        cursor: pointer; /* 显示手型光标 */
+        width: 100%;
+        text-align: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .search-bar.show-text {
+        color: transparent;
+        caret-color: transparent;
+    }
+    
+    .search-bar.show-text::placeholder {
+        color: transparent;
+    }
+    
+    /* 关键词提示列表 */
+    .keyword-suggestions {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 10px;
+      padding: 10px;
+      max-width: 400px;
+      z-index: 1000; /* 与搜索框同级 */
+      display: none;
+    }
+    
+    .keyword-suggestions h3 {
+      margin: 0 0 10px 0;
+      text-align: center;
+      font-size: 1em;
+    }
+    
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .keyword-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 0.8em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .keyword-item:hover {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* 新增：可拖拽窗口样式 */
+    .draggable-window {
+      position: fixed;
+      border-radius: 12px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+      cursor: move;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* 完全透明玻璃效果样式 - 去掉磨砂半透明效果 */
+    .draggable-window.glass-effect {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(0px); /* 去掉模糊效果 */
+      -webkit-backdrop-filter: blur(0px); /* 去掉模糊效果 */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .draggable-window.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .window-header {
+      height: 30px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      cursor: move;
+    }
+
+    .window-title {
+      color: white;
+      font-size: 14px;
+      flex-grow: 1;
+      user-select: text;
+      outline: none;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .window-title:focus {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .window-content {
+      padding: 15px;
+      color: white;
+      font-size: 16px;
+      flex-grow: 1;
+      outline: none;
+      user-select: text;
+      white-space: pre-wrap;
+    }
+
+    .window-content:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+
+    .selection-box {
+      position: fixed;
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 998;
+      pointer-events: none;
+    }
+
+    /* 新增：悬停展示框样式 */
+    .hover-display-box {
+      position: fixed;
+      width: 50vw; /* 修改为屏幕宽度的二分之一 */
+      height: 50vh; /* 屏幕高度的一半 */
+      background: rgba(255, 255, 255, 0.15); /* 半透明背景 */
+      backdrop-filter: blur(10px); /* 磨砂玻璃效果 */
+      -webkit-backdrop-filter: blur(10px); /* 兼容性 */
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      z-index: 1001;
+      display: none;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 100px; /* 紧贴搜索框上方 */
+      animation: slideUp 0.3s ease forwards;
+    }
+
+    /* 完全透明效果样式 */
+    .hover-display-box.transparent {
+      background: transparent;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+
+    /* 弹出动画 */
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 100%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* 关闭动画 */
+    @keyframes slideDown {
+      from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      to {
+        opacity: 0;
+        transform: translate(-50%, 100%);
+      }
+    }
+
+    .hover-display-box.closing {
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    /* 新增：窗口视频播放器样式 */
+    .window-video-player {
+      width: 100%;
+      height: calc(100% - 30px);
+      object-fit: cover;
+      border: none;
+      outline: none;
+    }
+
+    /* 新增：窗口内容区域的视频容器 */
+    .window-video-container {
+      width: 100%;
+      height: calc(100% - 30px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* 新增：窗口音频播放器样式 */
+    .window-audio-player {
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    /* 新增：窗口内容区域的音频容器 */
+    .window-audio-container {
+      width: 100%;
+      height: calc(100% - 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏背景视频 -->
+  <video id="videoPlayer" autoplay loop muted></video>
+
+  <!-- 搜索区域包装容器 -->
+  <div class="search-wrapper" id="searchWrapper">
+    <!-- 搜索框背景视频 -->
+    <video id="searchBgVideo" autoplay loop muted></video>
+
+    <!-- 搜索容器 -->
+    <div class="search-container">
+      <input type="text" 
+             id="searchBar" 
+             class="search-bar" 
+             placeholder=""
+             autocomplete="off"
+             autocorrect="off"
+             autocapitalize="off">
+      <div class="search-bar-text" id="searchBarText"></div>
+      <div class="progress-bar" id="progressBar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 关键词提示列表 -->
+  <div class="keyword-suggestions" id="keywordSuggestions">
+    <h3>可直接跳转的页面</h3>
+    <div class="keyword-list" id="keywordList"></div>
+  </div>
+
+  <input type="file" id="fileInput" accept="video/*" style="display: none;">
+  <iframe id="webView" style="display: none;"></iframe>
+
+  <!-- XScn AI 透明弹窗 -->
+  <div class="xscn-ai-popup" onclick="openSubpage()">
+    pashpon
+  </div>
+
+  <!-- 新增：悬停展示框 -->
+  <div class="hover-display-box" id="hoverDisplayBox"></div>
+
+  <script>
+    const videoFileName = 'video1.mp4'; // 默认视频文件名
+    const videoPlayer = document.getElementById("videoPlayer");
+    const searchBgVideo = document.getElementById("searchBgVideo");
+    const progressBar = document.getElementById("progressBar");
+    const progress = document.getElementById("progress");
+    const searchBar = document.getElementById("searchBar");
+    const searchBarText = document.getElementById("searchBarText");
+    const fileInput = document.getElementById("fileInput");
+    const webView = document.getElementById("webView");
+    const keywordSuggestions = document.getElementById("keywordSuggestions");
+    const keywordList = document.getElementById("keywordList");
+    const searchWrapper = document.getElementById("searchWrapper");
+    const hoverDisplayBox = document.getElementById("hoverDisplayBox"); // 新增
+
+    // 设置默认视频路径
+    const videoPath = 'file:///android_asset/www/' + videoFileName;
+    videoPlayer.src = videoPath;
+
+    // 设置搜索框背景视频路径
+    searchBgVideo.src = '3.mp4';
+
+    let isWhite = true;
+    let searchEngineUrl = 'https://www.google.com/search?q=';
+
+    // 检测浏览器类型
+    if (navigator.userAgent.includes("Edg")) {
+      searchEngineUrl = '                                 https://www.bing.com/search?q=';
+    }
+
+    // HTML 文件所在的相对路径文件夹
+    const HTML_FOLDER_PATH = 'html/';
+
+    // 文本轮换功能 - 只保留简单提示文本
+    let textIndex = 0;
+    let textInterval;
+    let isSearchBarFocused = false;
+
+    // 简单的提示文本
+    const displayTexts = [
+      () => ""
+    ];
+
+    // 更新搜索框显示文本
+    function updateSearchBarText() {
+      if (searchBar.value === '' && !isSearchBarFocused) {
+        const textFunction = displayTexts[textIndex];
+        if (textFunction) {
+          searchBarText.textContent = textFunction();
+          searchBarText.style.display = 'block';
+          searchBar.classList.add('show-text');
+        }
+      }
+    }
+
+    // 开始文本轮换
+    function startTextRotation() {
+      updateSearchBarText();
+      textInterval = setInterval(updateSearchBarText, 5000);
+    }
+
+    // 停止文本轮换
+    function stopTextRotation() {
+      if (textInterval) {
+        clearInterval(textInterval);
+        textInterval = null;
+      }
+    }
+
+    // 隐藏文本显示
+    function hideSearchBarText() {
+      searchBarText.style.display = 'none';
+      searchBar.classList.remove('show-text');
+    }
+
+    async function playVideoFromFolder(videoPath) {
+      videoPlayer.src = videoPath;
+      videoPlayer.volume = 1;
+
+      try {
+        await videoPlayer.play();
+      } catch (e) {
+        console.error("视频播放失败:", e);
+        alert("视频无法播放，请检查视频路径或文件。");
+      }
+    }
+
+    // 定义关键词列表
+    const htmlKeywords = [
+      '404', 'AI', '版权信息', '被记录的方法', '本地读书', '笔记本', '抽奖',
+      '翻译', '反馈', '集合', '计划', '借款', '设置', '搜索', '外卖', '文档',
+      '小说服务', '小说收益', '小说隐私政策', '新版开发', '原生开发', '长篇',
+      '直播', '作家招募', '作品集'
+    ];
+
+    // 创建关键词提示列表
+    function createKeywordSuggestions() {
+      keywordList.innerHTML = '';
+      htmlKeywords.forEach(keyword => {
+        const item = document.createElement('div');
+        item.className = 'keyword-item';
+        item.textContent = keyword;
+        item.onclick = () => {
+          searchBar.value = keyword;
+          processKeyword(keyword);
+          keywordSuggestions.style.display = 'none';
+        };
+        keywordList.appendChild(item);
+      });
+    }
+
+    // 处理关键词跳转到iframe
+    function processKeyword(keyword) {
+      const targetPath = HTML_FOLDER_PATH + encodeURIComponent(keyword) + '.html';
+      
+      // 显示"打开"提示
+      searchBarText.textContent = '打开';
+      searchBarText.style.display = 'block';
+      searchBar.classList.add('show-text');
+      
+      // 点击"打开"在iframe中打开页面
+      const openFileHandler = function () {
+        searchBarText.removeEventListener('click', openFileHandler);
+        openPageInIframe(targetPath);
+      };
+      searchBarText.addEventListener('click', openFileHandler);
+      
+      // 按Enter键在iframe中打开页面
+      const enterHandler = function (e) {
+        if (e.key === 'Enter') {
+          searchBar.removeEventListener('keydown', enterHandler);
+          openPageInIframe(targetPath);
+        }
+      };
+      searchBar.addEventListener('keydown', enterHandler);
+    }
+
+    // 在iframe中打开页面的函数
+    function openPageInIframe(url) {
+      webView.src = url;
+      webView.style.display = 'block';
+      videoPlayer.style.display = 'none';
+      searchBar.value = '';
+      searchBarText.style.display = 'none';
+      searchBar.classList.remove('show-text');
+    }
+
+    window.onload = async function () {
+        // 更新进度条
+        videoPlayer.addEventListener('timeupdate', () => {
+            const percentage = (videoPlayer.currentTime / videoPlayer.duration) * 100;
+            progress.style.width = percentage + '%';
+        });
+
+        // 初始加载默认视频
+        try {
+            await videoPlayer.play();
+        } catch (e) {
+            console.warn("自动播放可能被阻止:", e);
+        }
+
+        // 尝试播放搜索框背景视频
+        try {
+            searchBgVideo.play().catch(e => console.warn("搜索框背景视频播放失败:", e));
+        } catch (e) {
+             console.warn("尝试播放搜索框背景视频时出错:", e);
+        }
+
+        // 启动文本轮换
+        startTextRotation();
+        
+        // 创建关键词提示列表
+        createKeywordSuggestions();
+    };
+
+    // 处理搜索框双击事件以显示进度条
+    searchBar.ondblclick = function () {
+      progressBar.style.display = 'block';
+      searchBar.style.caretColor = 'transparent';
+    };
+
+    // 处理点击进度条更新视频播放时间
+    progressBar.onclick = function (event) {
+      const rect = progressBar.getBoundingClientRect();
+      const offsetX = event.clientX - rect.left;
+      const totalWidth = rect.width;
+      const percentage = offsetX / totalWidth;
+      if (videoPlayer.duration) {
+          videoPlayer.currentTime = percentage * videoPlayer.duration;
+          progress.style.width = percentage * 100 + '%';
+      }
+    };
+
+    // 单击其他区域隐藏进度条
+    window.onclick = function (event) {
+      if (!progressBar.contains(event.target) && !searchBar.contains(event.target)) {
+        progressBar.style.display = 'none';
+        searchBar.style.caretColor = 'white';
+      }
+    };
+
+    // 处理搜索框按键事件
+    searchBar.onkeydown = function (event) {
+      if (event.key === ' ') {
+        event.preventDefault();
+        fileInput.click();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        const query = searchBar.value.trim();
+        
+        if (query) {
+          // 检查是否是预定义关键词
+          if (htmlKeywords.includes(query)) {
+            processKeyword(query);
+          } else {
+            // 原有搜索逻辑
+            const searchUrl = searchEngineUrl + encodeURIComponent(query);
+            openPageInIframe(searchUrl);
+          }
+        } else {
+          // 输入为空的情况
+          searchBar.value = '';
+          searchBarText.textContent = '无文件';
+          searchBarText.style.display = 'block';
+          searchBar.classList.add('show-text');
+          setTimeout(() => {
+            searchBarText.style.display = 'none';
+            searchBar.classList.remove('show-text');
+            if (!isSearchBarFocused) startTextRotation();
+          }, 2000);
+        }
+      }
+    };
+
+    // 处理文件选择
+    fileInput.onchange = function (event) {
+      const file = event.target.files[0];
+      if (file) {
+        videoPlayer.pause();
+        videoPlayer.src = URL.createObjectURL(file);
+        videoPlayer.play().catch(e => console.error("播放选中文件失败:", e));
+        webView.style.display = 'none';
+        videoPlayer.style.display = 'block';
+        searchBar.value = '';
+        searchBarText.style.display = 'none';
+        searchBar.classList.remove('show-text');
+        if (!isSearchBarFocused) {
+          startTextRotation();
+        }
+      }
+    };
+
+    // 拖拽文件到程序
+    window.ondragover = function (event) {
+      event.preventDefault();
+    };
+
+    window.ondrop = function (event) {
+      event.preventDefault();
+      const file = event.dataTransfer.files[0];
+      if (file && file.type.startsWith('video/')) {
+        videoPlayer.src = URL.createObjectURL(file);
+        videoPlayer.play().catch(e => console.error("播放拖拽文件失败:", e));
+        webView.style.display = 'none';
+        videoPlayer.style.display = 'block';
+        searchBar.value = '';
+        searchBarText.style.display = 'none';
+        searchBar.classList.remove('show-text');
+        if (!isSearchBarFocused) {
+          startTextRotation();
+        }
+      } else {
+        alert("请拖拽一个视频文件。");
+      }
+    };
+
+    // 处理键盘按键事件控制视频进度
+    window.onkeydown = function (event) {
+        const seekTime = 5;
+        if (event.key === 'ArrowLeft') {
+            videoPlayer.currentTime = Math.max(0, videoPlayer.currentTime - seekTime);
+        } else if (event.key === 'ArrowRight') {
+            videoPlayer.currentTime = Math.min(videoPlayer.duration || videoPlayer.currentTime + seekTime, videoPlayer.currentTime + seekTime);
+        } else if (event.key === 'Enter' && !searchBar.matches(':focus')) {
+            isWhite = !isWhite;
+            progress.style.background = isWhite ? 'white' : 'black';
+        } else if (event.key === 'Escape') {
+            keywordSuggestions.style.display = 'none';
+        }
+    };
+
+    // 鼠标双击暂停或播放视频
+    window.ondblclick = function (event) {
+        if (!searchBar.contains(event.target)) {
+            if (videoPlayer.paused) {
+                videoPlayer.play().catch(e => console.error("双击播放失败:", e));
+            } else {
+                videoPlayer.pause();
+            }
+        }
+    };
+
+    // 禁止右键菜单
+    window.oncontextmenu = function () {
+        return false;
+    };
+
+    // 添加 openSubpage 函数
+    function openSubpage() {
+      var newWindow = window.open('', '_blank');
+      if (newWindow) {
+          newWindow.document.open();
+          newWindow.document.write('<!DOCTYPE html><html><head><title>Subpage</title><style>body { display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background-color: #000; color: #fff; font-family: Arial, sans-serif; }</style></head><body><p>XScn AI Primium</p></body></html>');
+          newWindow.document.close();
+      } else {
+          alert('弹窗被阻止，请允许弹窗以打开子页面。');
+      }
+    }
+
+    // 当用户点击搜索框时隐藏文本
+    searchBar.addEventListener('focus', function() {
+      isSearchBarFocused = true;
+      stopTextRotation();
+      hideSearchBarText();
+      keywordSuggestions.style.display = 'block';
+    });
+
+    // 监听整个文档的点击事件
+    document.addEventListener('click', function(event) {
+      if (!searchBar.contains(event.target) && isSearchBarFocused) {
+        isSearchBarFocused = false;
+        searchBar.blur();
+        keywordSuggestions.style.display = 'none';
+        
+        if (searchBar.value === '') {
+          startTextRotation();
+        }
+      }
+    });
+
+    // 监听搜索框的输入事件
+    searchBar.addEventListener('input', function() {
+      if (searchBar.value !== '') {
+        hideSearchBarText();
+      } else if (!isSearchBarFocused) {
+        updateSearchBarText();
+      }
+    });
+
+    // 新增：拖拽创建窗口功能
+    let isDragging = false;
+    let startX, startY;
+    let selectionBox = null;
+    let currentWindow = null;
+    let clickCount = 0;
+    let clickTimer = null;
+
+    // 创建选择框
+    function createSelectionBox(x, y) {
+      selectionBox = document.createElement('div');
+      selectionBox.className = 'selection-box';
+      selectionBox.style.left = x + 'px';
+      selectionBox.style.top = y + 'px';
+      selectionBox.style.width = '0px';
+      selectionBox.style.height = '0px';
+      document.body.appendChild(selectionBox);
+      return selectionBox;
+    }
+
+    // 更新选择框大小
+    function updateSelectionBox(endX, endY) {
+      if (!selectionBox) return;
+      
+      const width = Math.abs(endX - startX);
+      const height = Math.abs(endY - startY);
+      const left = Math.min(startX, endX);
+      const top = Math.min(startY, endY);
+      
+      selectionBox.style.width = width + 'px';
+      selectionBox.style.height = height + 'px';
+      selectionBox.style.left = left + 'px';
+      selectionBox.style.top = top + 'px';
+    }
+
+    // 移除选择框
+    function removeSelectionBox() {
+      if (selectionBox) {
+        selectionBox.remove();
+        selectionBox = null;
+      }
+    }
+
+    // 从LocalStorage加载窗口数据
+    function loadWindowData(windowElement) {
+      const windowId = windowElement.dataset.windowId;
+      if (windowId) {
+        const savedData = localStorage.getItem(`window_${windowId}`);
+        if (savedData) {
+          const data = JSON.parse(savedData);
+          const titleElement = windowElement.querySelector('.window-title');
+          const contentElement = windowElement.querySelector('.window-content');
+          
+          if (titleElement) titleElement.textContent = data.title;
+          if (contentElement) contentElement.textContent = data.content;
+        }
+      }
+    }
+
+    // 保存窗口数据到LocalStorage
+    function saveWindowData(windowElement) {
+      const windowId = windowElement.dataset.windowId;
+      if (windowId) {
+        const titleElement = windowElement.querySelector('.window-title');
+        const contentElement = windowElement.querySelector('.window-content');
+        
+        const data = {
+          title: titleElement ? titleElement.textContent : '',
+          content: contentElement ? contentElement.textContent : ''
+        };
+        
+        localStorage.setItem(`window_${windowId}`, JSON.stringify(data));
+      }
+    }
+
+    // 创建可拖拽窗口
+    function createDraggableWindow(x, y, width, height) {
+      const window = document.createElement('div');
+      window.className = 'draggable-window';
+      window.style.left = x + 'px';
+      window.style.top = y + 'px';
+      window.style.width = width + 'px';
+      window.style.height = height + 'px';
+      
+      // 为窗口分配唯一ID
+      const windowId = 'window_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+      window.dataset.windowId = windowId;
+      
+      // 窗口头部
+      const header = document.createElement('div');
+      header.className = 'window-header';
+      
+      const title = document.createElement('div');
+      title.className = 'window-title';
+      title.contentEditable = true;
+      
+      // 保存标题更改
+      title.addEventListener('blur', function() {
+        saveWindowData(window);
+      });
+      
+      header.appendChild(title);
+      window.appendChild(header);
+      
+      // 窗口内容
+      const content = document.createElement('div');
+      content.className = 'window-content';
+      content.contentEditable = true;
+            
+      // 添加搜索功能处理
+      content.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const text = content.textContent.trim();
+          
+          // 检查是否是以 / 开头的搜索指令
+          if (text.startsWith('/')) {
+            const searchQuery = text.substring(1).trim(); // 去掉 / 符号
+            if (searchQuery) {
+              // 使用必应搜索
+              const searchUrl = '    https://www.bing.com/search?q=' + encodeURIComponent(searchQuery);
+              
+              // 清空内容并显示搜索结果
+              content.textContent = '';
+              
+              // 创建iframe显示搜索结果
+              const iframe = document.createElement('iframe');
+              iframe.src = searchUrl;
+              iframe.style.width = '100%';
+              iframe.style.height = 'calc(100% - 30px)';
+              iframe.style.border = 'none';
+              
+              window.appendChild(iframe);
+              
+              // 更新窗口标题
+              title.textContent = '搜索: ' + searchQuery;
+            } else {
+              content.textContent = '请输入搜索内容，格式：/搜索关键词';
+            }
+          }
+        }
+      });
+      
+      // 保存内容更改
+      content.addEventListener('blur', function() {
+        // 只有当内容不包含iframe时才保存
+        if (!content.querySelector('iframe')) {
+          saveWindowData(window);
+        }
+      });
+      
+      window.appendChild(content);
+      
+      // 双击关闭功能
+      window.addEventListener('dblclick', function(e) {
+        // 防止事件冒泡到父元素
+        e.stopPropagation();
+        window.remove();
+      });
+      
+      // 拖拽功能
+      let isDraggingWindow = false;
+      let dragOffsetX, dragOffsetY;
+      
+      header.addEventListener('mousedown', function(e) {
+        isDraggingWindow = true;
+        dragOffsetX = e.clientX - window.getBoundingClientRect().left;
+        dragOffsetY = e.clientY - window.getBoundingClientRect().top;
+        window.style.cursor = 'grabbing';
+        e.preventDefault();
+      });
+      
+      document.addEventListener('mousemove', function(e) {
+        if (isDraggingWindow) {
+          window.style.left = (e.clientX - dragOffsetX) + 'px';
+          window.style.top = (e.clientY - dragOffsetY) + 'px';
+        }
+      });
+      
+      document.addEventListener('mouseup', function() {
+        isDraggingWindow = false;
+        window.style.cursor = 'default';
+      });
+      
+      document.body.appendChild(window);
+      
+      // 触发动画效果
+      setTimeout(() => {
+        window.classList.add('show');
+      }, 10);
+      
+      // 加载保存的数据
+      loadWindowData(window);
+      
+      return window;
+    }
+
+    // 鼠标按下事件
+    document.addEventListener('mousedown', function(e) {
+      // 忽略在搜索框、iframe等元素上的操作
+      if (e.target.closest('.search-wrapper') || 
+          e.target.closest('.xscn-ai-popup') || 
+          e.target.closest('.keyword-suggestions') ||
+          e.target.closest('.draggable-window') ||
+          e.target.id === 'webView') {
+        return;
+      }
+      
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      createSelectionBox(startX, startY);
+      
+      // 处理双击计数
+      clickCount++;
+      if (clickCount === 1) {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+        }, 300); // 300ms内的点击算作双击
+      } else if (clickCount === 2) {
+        clearTimeout(clickTimer);
+        clickCount = 0;
+        // 双击直接创建小窗口
+        currentWindow = createDraggableWindow(startX, startY, 200, 150);
+        removeSelectionBox();
+        isDragging = false;
+      }
+    });
+
+    // 鼠标移动事件
+    document.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      
+      updateSelectionBox(e.clientX, e.clientY);
+    });
+
+    // 鼠标释放事件
+    document.addEventListener('mouseup', function(e) {
+      if (!isDragging) return;
+      
+      isDragging = false;
+      
+      if (selectionBox) {
+        const rect = selectionBox.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+        
+        // 只有当选择区域足够大时才创建窗口
+        if (width > 30 && height > 30) {
+          currentWindow = createDraggableWindow(rect.left, rect.top, width, height);
+        }
+        
+        removeSelectionBox();
+      }
+    });
+
+    // 防止拖拽时选中文本
+    document.addEventListener('selectstart', function(e) {
+      if (isDragging) {
+        e.preventDefault();
+      }
+    });
+
+    // 新增：双击空格键切换新建窗口透明玻璃效果
+    let isGlassEffect = false;
+    document.addEventListener('keydown', function(e) {
+      // 检测是否是双击空格键
+      if (e.key === ' ') {
+        const now = Date.now();
+        if (window.lastSpacePress && (now - window.lastSpacePress < 300)) { // 300ms内算双击
+          // 切换玻璃效果
+          isGlassEffect = !isGlassEffect;
+          
+          // 获取所有可拖拽窗口并切换效果
+          const windows = document.querySelectorAll('.draggable-window');
+          windows.forEach(window => {
+            if (isGlassEffect) {
+              window.classList.add('glass-effect');
+            } else {
+              window.classList.remove('glass-effect');
+            }
+          });
+          
+          // 显示提示信息
+          showTemporaryMessage(isGlassEffect ? '已切换为完全透明模式' : '已恢复默认效果');
+          
+          // 清除计时器
+          clearTimeout(window.spacePressTimer);
+          window.lastSpacePress = 0;
+        } else {
+          // 记录第一次按下时间
+          window.lastSpacePress = now;
+          
+          // 设置计时器，如果300ms后没有第二次按下，则取消
+          clearTimeout(window.spacePressTimer);
+          window.spacePressTimer = setTimeout(() => {
+            window.lastSpacePress = 0;
+          }, 300);
+        }
+        
+        // 阻止空格键默认行为
+        e.preventDefault();
+      }
+    });
+
+    // 显示临时提示信息
+    function showTemporaryMessage(message) {
+      // 创建提示元素
+      const messageElement = document.createElement('div');
+      messageElement.textContent = message;
+      messageElement.style.position = 'fixed';
+      messageElement.style.top = '50%';
+      messageElement.style.left = '50%';
+      messageElement.style.transform = 'translate(-50%, -50%)';
+      messageElement.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+      messageElement.style.color = 'white';
+      messageElement.style.padding = '10px 20px';
+      messageElement.style.borderRadius = '5px';
+      messageElement.style.zIndex = '10000';
+      messageElement.style.fontSize = '14px';
+      messageElement.style.pointerEvents = 'none';
+      
+      document.body.appendChild(messageElement);
+      
+      // 2秒后移除提示
+      setTimeout(() => {
+        if (messageElement.parentNode) {
+          messageElement.parentNode.removeChild(messageElement);
+        }
+      }, 2000);
+    }
+
+    // 新增：悬停展示框功能（修改为悬停3秒后弹出）
+    let isDisplayBoxVisible = false;
+    let isDisplayBoxTransparent = false;
+    let hoverTimer = null; // 用于存储定时器
+
+    // 鼠标悬停在搜索框上时，3秒后显示展示框
+    searchWrapper.addEventListener('mouseenter', function() {
+      // 清除之前的定时器（如果有）
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+      }
+      
+      // 设置3秒延迟显示
+      hoverTimer = setTimeout(() => {
+        if (!isDisplayBoxVisible) {
+          hoverDisplayBox.style.display = 'block';
+          hoverDisplayBox.classList.remove('closing');
+          isDisplayBoxVisible = true;
+        }
+      }, 3000); // 3000毫秒 = 3秒
+    });
+
+    // 鼠标离开搜索框时清除定时器并隐藏展示框
+    searchWrapper.addEventListener('mouseleave', function() {
+      // 清除悬停定时器
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      
+      // 给一点延迟，防止鼠标快速移动时误关闭
+      setTimeout(() => {
+        if (!hoverDisplayBox.matches(':hover')) {
+          closeDisplayBox();
+        }
+      }, 100);
+    });
+
+    // 鼠标离开展示框时也隐藏
+    hoverDisplayBox.addEventListener('mouseleave', function() {
+      closeDisplayBox();
+    });
+
+    // 关闭展示框的函数
+    function closeDisplayBox() {
+      // 清除悬停定时器
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      
+      if (isDisplayBoxVisible) {
+        hoverDisplayBox.classList.add('closing');
+        setTimeout(() => {
+          hoverDisplayBox.style.display = 'none';
+          hoverDisplayBox.classList.remove('closing');
+          isDisplayBoxVisible = false;
+        }, 300); // 动画持续时间
+      }
+    }
+
+    // 点击屏幕任意空白区域关闭展示框
+    document.addEventListener('click', function(event) {
+      // 如果点击的不是展示框或搜索框区域
+      if (!searchWrapper.contains(event.target) && 
+          !hoverDisplayBox.contains(event.target) && 
+          isDisplayBoxVisible) {
+        closeDisplayBox();
+      }
+    });
+
+    // 双击空格键切换展示框透明效果
+    document.addEventListener('keydown', function(e) {
+      if (e.key === ' ' && isDisplayBoxVisible) {
+        const now = Date.now();
+        if (window.lastSpacePressDisplay && (now - window.lastSpacePressDisplay < 300)) {
+          // 切换透明效果
+          isDisplayBoxTransparent = !isDisplayBoxTransparent;
+          
+          if (isDisplayBoxTransparent) {
+            hoverDisplayBox.classList.add('transparent');
+          } else {
+            hoverDisplayBox.classList.remove('transparent');
+          }
+          
+          // 清除计时器
+          clearTimeout(window.spacePressTimerDisplay);
+          window.lastSpacePressDisplay = 0;
+        } else {
+          // 记录第一次按下时间
+          window.lastSpacePressDisplay = now;
+          
+          // 设置计时器
+          clearTimeout(window.spacePressTimerDisplay);
+          window.spacePressTimerDisplay = setTimeout(() => {
+            window.lastSpacePressDisplay = 0;
+          }, 300);
+        }
+        
+        // 阻止空格键默认行为
+        e.preventDefault();
+      }
+    });
+
+    // 新增：处理拖拽到窗口的视频播放
+    document.addEventListener('dragover', function(e) {
+      e.preventDefault();
+    });
+
+    document.addEventListener('drop', function(e) {
+      e.preventDefault();
+      
+      // 检查是否有文件被拖拽
+      if (e.dataTransfer.files.length > 0) {
+        const file = e.dataTransfer.files[0];
+        
+        // 检查是否是视频文件
+        if (file.type.startsWith('video/')) {
+          // 检查是否拖拽到某个窗口上
+          const targetWindow = e.target.closest('.draggable-window');
+          
+          if (targetWindow) {
+            // 在窗口中播放视频
+            playVideoInWindow(targetWindow, file);
+          } else {
+            // 如果不是拖拽到窗口，则在主播放器中播放
+            videoPlayer.src = URL.createObjectURL(file);
+            videoPlayer.play().catch(e => console.error("播放拖拽文件失败:", e));
+            webView.style.display = 'none';
+            videoPlayer.style.display = 'block';
+            searchBar.value = '';
+            searchBarText.style.display = 'none';
+            searchBar.classList.remove('show-text');
+            if (!isSearchBarFocused) {
+              startTextRotation();
+            }
+          }
+        }
+        // 检查是否是音频文件
+        else if (file.type.startsWith('audio/')) {
+          // 检查是否拖拽到某个窗口上
+          const targetWindow = e.target.closest('.draggable-window');
+          
+          if (targetWindow) {
+            // 在窗口中播放音频
+            playAudioInWindow(targetWindow, file);
+          } else {
+            // 如果不是拖拽到窗口，显示提示信息
+            alert("请将音频文件拖拽到新建窗口中播放");
+          }
+        }
+        // 检查是否是HTML文件
+        else if (file.type === 'text/html' || file.name.endsWith('.html')) {
+          const targetWindow = e.target.closest('.draggable-window');
+          if (targetWindow) {
+            loadHtmlInWindow(targetWindow, file);
+          } else {
+            alert("请将 HTML 文件拖拽到新建窗口中查看");
+          }
+        }
+      }
+    });
+
+    // 在窗口中播放视频的函数
+    function playVideoInWindow(windowElement, file) {
+      // 移除原有的内容
+      const contentElement = windowElement.querySelector('.window-content');
+      if (contentElement) {
+        contentElement.remove();
+      }
+      
+      // 创建视频容器
+      const videoContainer = document.createElement('div');
+      videoContainer.className = 'window-video-container';
+      
+      // 创建视频播放器
+      const videoPlayer = document.createElement('video');
+      videoPlayer.className = 'window-video-player';
+      videoPlayer.controls = true;
+      videoPlayer.autoplay = true;
+      videoPlayer.src = URL.createObjectURL(file);
+      
+      videoContainer.appendChild(videoPlayer);
+      windowElement.appendChild(videoContainer);
+      
+      // 更新窗口标题
+      const titleElement = windowElement.querySelector('.window-title');
+      if (titleElement) {
+        titleElement.textContent = file.name;
+      }
+      
+      // 保存窗口数据
+      saveWindowData(windowElement);
+    }
+
+    // 在窗口中播放音频的函数
+    function playAudioInWindow(windowElement, file) {
+      // 移除原有的内容
+      const contentElement = windowElement.querySelector('.window-content');
+      if (contentElement) {
+        contentElement.remove();
+      }
+      
+      // 创建音频容器
+      const audioContainer = document.createElement('div');
+      audioContainer.className = 'window-audio-container';
+      
+      // 创建音频播放器
+      const audioPlayer = document.createElement('audio');
+      audioPlayer.className = 'window-audio-player';
+      audioPlayer.controls = true;
+      audioPlayer.autoplay = true;
+      audioPlayer.src = URL.createObjectURL(file);
+      
+      audioContainer.appendChild(audioPlayer);
+      windowElement.appendChild(audioContainer);
+      
+      // 更新窗口标题
+      const titleElement = windowElement.querySelector('.window-title');
+      if (titleElement) {
+        titleElement.textContent = file.name;
+      }
+      
+      // 保存窗口数据
+      saveWindowData(windowElement);
+    }
+
+    // 在窗口中加载HTML文件的函数
+    function loadHtmlInWindow(windowElement, file) {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const htmlContent = reader.result;
+
+        // 移除原有内容
+        const contentElement = windowElement.querySelector('.window-content');
+        if (contentElement) contentElement.remove();
+
+        const videoContainer = windowElement.querySelector('.window-video-container');
+        if (videoContainer) videoContainer.remove();
+
+        const audioContainer = windowElement.querySelector('.window-audio-container');
+        if (audioContainer) audioContainer.remove();
+
+        // 创建 iframe 显示 HTML 内容
+        const iframe = document.createElement('iframe');
+        iframe.style.width = '100%';
+        iframe.style.height = 'calc(100% - 30px)';
+        iframe.style.border = 'none';
+        iframe.srcdoc = htmlContent;
+
+        windowElement.appendChild(iframe);
+
+        // 更新标题
+        const titleElement = windowElement.querySelector('.window-title');
+        if (titleElement) titleElement.textContent = file.name;
+
+        saveWindowData(windowElement);
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>

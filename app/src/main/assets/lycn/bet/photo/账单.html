@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    .italic-serif {
+        font-family: 'Times New Roman', Times, serif;
+        font-style: italic;
+    }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            color: #000;
+            position: relative;
+            min-height: 100vh;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -1;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .invoice-header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .invoice-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .info-item {
+            flex: 1;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .content-section {
+            margin-bottom: 30px;
+        }
+        
+        .amount-section {
+            text-align: left;
+            margin: 5px 0;
+        }
+        
+        .amount-label {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+        
+        .amount-display {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin: 0;
+            border: 2px dashed #ccc;
+            padding: 3px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            min-width: 200px;
+            outline: none;
+            cursor: text;
+            line-height: 1.2;
+        }
+        
+        .amount-display:focus {
+            border-color: #4CAF50;
+            background-color: #f9f9f9;
+        }
+        
+        .footer-section {
+            margin-top: 50px;
+            text-align: right;
+        }
+        
+        .signature {
+            text-align: center;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .print-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .print-btn:hover {
+            background-color: #45a049;
+        }
+        
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            .amount-display {
+                border: none;
+                cursor: default;
+            }
+            .amount-display:focus {
+                border: none;
+                background-color: transparent;
+            }
+            body {
+                padding: 0;
+                margin: 0;
+            }
+            .watermark {
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="green.png" 
+         alt="Watermark" class="watermark">
+    
+    <div class="invoice-header">
+        <div>Payment</div>
+    </div>
+    
+    <div class="invoice-info">
+        <div class="info-item">
+            <div class="info-label">ID</div>
+            <div id="invoice-number"></div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Date</div>
+            <div id="invoice-date"></div>
+        </div>
+    </div>
+    
+    <div class="content-section">
+        <div class="amount-section">
+            <div class="info-label">Cash</div>
+            <div id="amount-display" contenteditable="true">$ 0.00</div>
+        </div>
+    </div>
+    
+    <div class="footer-section">
+        <div class="signature">
+            <div class="italic-serif">Runpets Development Team</div>
+        </div>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">打印发票</button>
+    
+    <script>
+        // 设置当前日期为美式格式：如 August 9, 2024
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('invoice-date').textContent = now.toLocaleDateString('en-US', options);
+
+        // 生成 UUID v4 作为发票编号
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                const r = Math.random() * 16 | 0,
+                      v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        // 设置随机发票号
+        document.getElementById('invoice-number').textContent = generateUUID();
+
+        const amountDisplay = document.getElementById('amount-display');
+
+        // 初始化时去除货币符号，提取数字
+        function parseAmount(text) {
+            return parseFloat(text.replace(/[$,\s]/g, '')) || 0;
+        }
+
+        // 失去焦点时处理数据
+        amountDisplay.addEventListener('blur', function () {
+            let amount = parseAmount(this.textContent);
+            if (isNaN(amount) || amount < 0 || !Number.isInteger(amount)) {
+                alert('请输入有效的非负整数金额！');
+                amount = 0;
+            }
+            this.textContent = `$ ${amount.toLocaleString()}.00`;
+        });
+
+        // 按回车键也可以提交
+        amountDisplay.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                this.blur(); // 触发 blur 事件
+            }
+        });
+
+        // 点击时自动选中所有文本
+        amountDisplay.addEventListener('click', function() {
+            const range = document.createRange();
+            range.selectNodeContents(this);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+        });
+    </script>
+</body>
+</html>
