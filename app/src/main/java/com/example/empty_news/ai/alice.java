@@ -37,7 +37,7 @@ public class alice extends AppCompatActivity {
         webView.setWebChromeClient(new WebChromeClient());
 
         // 加载网页
-        webView.loadUrl("http://43.140.246.235:800");
+        webView.loadUrl("https://xiaoyi.huawei.com/chat/");
     }
 
     @Override

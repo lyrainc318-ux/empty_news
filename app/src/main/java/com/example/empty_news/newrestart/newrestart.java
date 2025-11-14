@@ -35,6 +35,7 @@ import com.example.empty_news.ai.ceshi;
 import com.example.empty_news.ai.inc;
 import com.example.empty_news.ai.nai;
 import com.example.empty_news.profile.settime.pay;
+import com.example.empty_news.system.phonenumber;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -43,12 +44,19 @@ public class newrestart extends AppCompatActivity {
 
     // 映射关系：TextView ID -> 目标Activity类
     private static final Map<String, Class<?>> CLICK_MAP = new HashMap<String, Class<?>>() {{
-        put("textLine2", xunbao.class);
+        put("textLine2", com.example.empty_news.system.news.class);
         put("textLine3", pay.class);
         put("textLine4", search.class);
         put("textLine5", shebei.class);
         put("textLine6", alice.class);
+        put("textLine7", phonenumber.class);
+        put("textLine8", com.example.empty_news.system.alarm.alarm.class);
+        put("textLine9", com.example.empty_news.system.email.class);
+        put("textLine10", com.example.empty_news.system.compass.class);
+        put("textLine11", com.example.empty_news.system.novel.class);
+        put("textLine12", com.example.empty_news.system.paste.class);
         put("textLine30", com.example.empty_news.add.jisuan.class);
+        put("textLine31", com.example.empty_news.system.document.class);
         put("textLine32", com.example.empty_news.add.trans.class);
         put("textLine33", com.example.empty_news.add.map.class);
         put("textLine34", com.example.empty_news.system.softstore.class);
@@ -68,6 +76,14 @@ public class newrestart extends AppCompatActivity {
         put("textLine59", com.example.empty_news.add.DeviceInfoActivity.class);
         put("textLine60", com.example.empty_news.newfits.newfits.class);
         put("textLine61", com.example.empty_news.system.apk.class);
+        put("textLine62", com.example.empty_news.system.permissionrequest.class);
+        put("textLine63", com.example.empty_news.system.yellow.class);
+        put("textLine64", com.example.empty_news.system.musicnet.class);
+        put("textLine65", com.example.empty_news.system.twitter.class);
+        put("textLine66", com.example.empty_news.system.github.class);
+        put("textLine67", com.example.empty_news.system.message.class);
+        put("textLine68", com.example.empty_news.system.movie.class);
+        put("textLine69", com.example.empty_news.system.vpn.class);
     }};
 
     private Map<String, TextView> textViewMap = new HashMap<>();
@@ -96,7 +112,14 @@ public class newrestart extends AppCompatActivity {
         createTextViewItem(mainLayout, "textLine4", "搜索", borderDrawable);
         createTextViewItem(mainLayout, "textLine5", "设备", borderDrawable);
         createTextViewItem(mainLayout, "textLine6", "AI", borderDrawable);
+        createTextViewItem(mainLayout, "textLine7", "电话", borderDrawable);
+        createTextViewItem(mainLayout, "textLine8", "闹钟", borderDrawable);
+        createTextViewItem(mainLayout, "textLine9", "邮件", borderDrawable);
+        createTextViewItem(mainLayout, "textLine10", "指南针", borderDrawable);
+        createTextViewItem(mainLayout, "textLine11", "小说", borderDrawable);
+        createTextViewItem(mainLayout, "textLine12", "剪切板", borderDrawable);
         createTextViewItem(mainLayout, "textLine30", "Latex", borderDrawable);
+        createTextViewItem(mainLayout, "textLine31", "文档", borderDrawable);
         createTextViewItem(mainLayout, "textLine32", "翻译", borderDrawable);
         createTextViewItem(mainLayout, "textLine33", "地图", borderDrawable);
         createTextViewItem(mainLayout, "textLine34", "应用市场", borderDrawable);
@@ -115,10 +138,18 @@ public class newrestart extends AppCompatActivity {
         createTextViewItem(mainLayout, "textLine59", "设备信息", borderDrawable);
         createTextViewItem(mainLayout, "textLine60", "系统功能", borderDrawable);
         createTextViewItem(mainLayout, "textLine61", "分享软件", borderDrawable);
+        createTextViewItem(mainLayout, "textLine62", "权限", borderDrawable);
+        createTextViewItem(mainLayout, "textLine63", "成人专区", borderDrawable);
+        createTextViewItem(mainLayout, "textLine64", "在线音乐", borderDrawable);
+        createTextViewItem(mainLayout, "textLine65", "X", borderDrawable);
+        createTextViewItem(mainLayout, "textLine66", "github", borderDrawable);
+        createTextViewItem(mainLayout, "textLine67", "短信", borderDrawable);
+        createTextViewItem(mainLayout, "textLine68", "开眼视频", borderDrawable);
+        createTextViewItem(mainLayout, "textLine69", "VPN", borderDrawable);
 
         // 添加底部TextView
         TextView bottomTextView = new TextView(this);
-        bottomTextView.setText("LyraInc");
+        bottomTextView.setText("Rynx");
         bottomTextView.setTextSize(18);
         bottomTextView.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         LinearLayout.LayoutParams bottomParams = new LinearLayout.LayoutParams(

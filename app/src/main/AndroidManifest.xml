@@ -1,853 +1,921 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+          xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.READ_CONTACTS" /> <!-- 保留第一个 -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/> <!-- 保留第一个 -->
     <!-- <uses-permission android:name="android.permission.READ_CONTACTS" /> 删除这个 -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> <!-- 保留第一个 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> <!-- 保留第一个 -->
     <!-- <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> 删除这个 -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!-- 保留第一个 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/> <!-- 保留第一个 -->
     <!-- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> 删除这个 -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.CAMERA" /> <!-- 保留第一个 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.CAMERA"/> <!-- 保留第一个 -->
     <!-- <uses-permission android:name="android.permission.CAMERA" /> 删除这个 -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />
-    <uses-permission android:name="android.permission.CALL_PHONE" />
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <uses-permission android:name="android.permission.WRITE_SETTINGS" /> <!-- Android 8.0+ 安装APK权限 -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" /> <!-- Android 11+ 查询所有包权限 (可选，但有助于更全面地扫描) -->
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" /> <!-- Android 12+ (API 31+) -->
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" /> <!-- Android 12以下 -->
-    <uses-permission android:name="android.permission.BLUETOOTH" />
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+    <uses-permission android:name="android.permission.CALL_PHONE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/> <!-- Android 8.0+ 安装APK权限 -->
     <uses-permission
-        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
-        tools:ignore="ScopedStorage" />
+            android:name="android.permission.REQUEST_INSTALL_PACKAGES"/> <!-- Android 11+ 查询所有包权限 (可选，但有助于更全面地扫描) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/> <!-- Android 12+ (API 31+) -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/> <!-- Android 12以下 -->
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+    <uses-permission
+            android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+            tools:ignore="ScopedStorage"/>
 
     <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
+            android:name="android.hardware.camera"
+            android:required="false"/>
 
     <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/snapgreen"
-        android:label="@string/app_name"
-        android:networkSecurityConfig="@xml/network_security_config"
-        android:roundIcon="@drawable/snapgreen"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.Emptynews"
-        android:usesCleartextTraffic="true"
-        tools:targetApi="31">
+            android:allowBackup="true"
+            android:dataExtractionRules="@xml/data_extraction_rules"
+            android:fullBackupContent="@xml/backup_rules"
+            android:icon="@drawable/snapgreen"
+            android:label="@string/app_name"
+            android:networkSecurityConfig="@xml/network_security_config"
+            android:roundIcon="@drawable/snapgreen"
+            android:supportsRtl="true"
+            android:theme="@style/Theme.Emptynews"
+            android:usesCleartextTraffic="true"
+            tools:targetApi="31">
         <activity
-            android:name=".system.softstore"
-            android:exported="false"
-            android:theme="@style/AppTheme"/>
+                android:name=".system.vpn"
+                android:exported="false"/>
         <activity
-            android:name=".system.apk"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".system.movie"
+                android:exported="false"/>
         <activity
-            android:name=".system.video"
-            android:exported="false" />
+                android:name=".system.message"
+                android:exported="false"/>
         <activity
-            android:name=".newrestart.newrestart"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".system.github"
+                android:exported="false"/>
         <activity
-            android:name=".profile.settime.NotificationReceiver"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".system.twitter"
+                android:exported="false"/>
         <activity
-            android:name=".profile.settime.AdvancedOptionsActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".system.musicnet"
+                android:exported="false"/>
+        <activity
+                android:name=".system.yellow"
+                android:exported="false"/>
+        <activity
+                android:name=".system.permissionrequest"
+                android:exported="false"/>
+        <activity
+                android:name=".system.paste"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.novel"
+                android:exported="true"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.compass"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.email"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+
+        <receiver
+                android:name=".system.AlarmReceiver"
+                android:enabled="true"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+
+        <activity
+                android:name=".system.alarm.alarm"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.phonenumber"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.news"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.document"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.calendar$HolidayDetailActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.softstore"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.apk"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.video"
+                android:exported="false"/>
+        <activity
+                android:name=".newrestart.newrestart"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".profile.settime.NotificationReceiver"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".profile.settime.AdvancedOptionsActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
 
         <service
-            android:name=".system.background.VideoWallpaperService"
-            android:exported="true"
-            android:permission="android.permission.BIND_WALLPAPER">
+                android:name=".system.background.VideoWallpaperService"
+                android:exported="true"
+                android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter>
-                <action android:name="android.service.wallpaper.WallpaperService" />
+                <action android:name="android.service.wallpaper.WallpaperService"/>
             </intent-filter>
 
             <meta-data
-                android:name="android.service.wallpaper"
-                android:resource="@xml/video_wallpaper" />
+                    android:name="android.service.wallpaper"
+                    android:resource="@xml/video_wallpaper"/>
         </service> <!-- 输入法服务 -->
         <service
-            android:name=".chinese.ChineseInputMethodService"
-            android:exported="true"
-            android:permission="android.permission.BIND_INPUT_METHOD">
+                android:name=".chinese.ChineseInputMethodService"
+                android:exported="true"
+                android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter>
-                <action android:name="android.view.InputMethod" />
+                <action android:name="android.view.InputMethod"/>
             </intent-filter>
 
             <meta-data
-                android:name="android.view.im"
-                android:resource="@xml/method" />
+                    android:name="android.view.im"
+                    android:resource="@xml/method"/>
         </service>
 
         <activity
-            android:name=".add.ShortcutActivity"
-            android:exported="true">
+                android:name=".add.ShortcutActivity"
+                android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.MAIN"/>
             </intent-filter>
         </activity>
         <activity
-            android:name=".system.background.VideoWallpaperSettingsActivity"
-            android:exported="true" />
-        <activity
-            android:name=".system.background.background"
-            android:exported="true"
-            android:theme="@style/AppTheme" /> <!-- 其余 Activity 声明保持不变 -->
-        <activity
-            android:name=".system.files"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".system.calendar"
-            android:exported="true"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".secret.secret"
-            android:exported="false" />
-        <activity
-            android:name=".newfits.newfits"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".desktop.keys"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".chinese.chinese"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".tencent.doc"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".desktop.dwm"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".html.FileBrowserActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".yulan.HtmlViewerActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".yulan.yulan"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".python.PythonRunnerActivity"
-            android:exported="false" />
-        <activity
-            android:name=".add.DeviceInfoActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.HtmlViewerActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.TxtViewerActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.FileBrowserActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.jishu"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.weixin"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.update"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.version"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.link"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.fabu"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.rizhi"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.map"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.FullScreen" />
-        <activity
-            android:name=".add.pingtai"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.pingjia"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.gexing"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.emoji"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.xiaozujian"
-            android:exported="true"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.waimai"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.ps"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.ipay"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.daily"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.weather"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.word"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.zhibo"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.phone"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.develop"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.soft"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.trans"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".add.page"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.jisuan"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.runcode"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.read"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.arcstore"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.xiaoshuoxiezuo"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.xiaoshuoyuedu"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.photo"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.music"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.story"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.video"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.code"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.yinyue"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.xiaoshuo"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.huihua"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.shebei"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".add.search"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.FullScreen" />
-        <activity
-            android:name=".add.xunbao"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.FullScreen" />
-        <activity
-            android:name=".restart.restart"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".gemini.gemini"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkitphoto.ImageGalleryActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
-        <activity
-            android:name=".webkit.music"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkit.film"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkit.story"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkit.mainpage"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".webkit.video"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".newmess.NotificationActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".gif.gif"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".little.main"
-            android:exported="true"
-            android:theme="@style/AppTheme" />
-        <activity android:name=".little.WidgetTypeSelectionActivity" />
-        <activity android:name=".little.EditTextWidgetActivity" />
-        <activity android:name=".little.EditLinkActivity" />
+                android:name=".system.background.VideoWallpaperSettingsActivity"
+                android:exported="true"/>
+        <activity
+                android:name=".system.background.background"
+                android:exported="true"
+                android:theme="@style/AppTheme"/> <!-- 其余 Activity 声明保持不变 -->
+        <activity
+                android:name=".system.files"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".system.calendar"
+                android:exported="true"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".secret.secret"
+                android:exported="false"/>
+        <activity
+                android:name=".newfits.newfits"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".desktop.keys"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".chinese.chinese"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".tencent.doc"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".desktop.dwm"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".html.FileBrowserActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".yulan.HtmlViewerActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".yulan.yulan"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".python.PythonRunnerActivity"
+                android:exported="false"/>
+        <activity
+                android:name=".add.DeviceInfoActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.HtmlViewerActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.TxtViewerActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.FileBrowserActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.jishu"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.weixin"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.update"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.version"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.link"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.fabu"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.rizhi"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.map"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.FullScreen"/>
+        <activity
+                android:name=".add.pingtai"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.pingjia"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.gexing"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.emoji"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.xiaozujian"
+                android:exported="true"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.waimai"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.ps"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.ipay"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.daily"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.weather"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.word"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.zhibo"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.phone"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.develop"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.soft"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.trans"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".add.page"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.jisuan"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.runcode"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.read"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.arcstore"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.xiaoshuoxiezuo"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.xiaoshuoyuedu"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.photo"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.music"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.story"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.video"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.code"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.yinyue"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.xiaoshuo"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.huihua"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.shebei"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".add.search"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.FullScreen"/>
+        <activity
+                android:name=".add.xunbao"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.FullScreen"/>
+        <activity
+                android:name=".restart.restart"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".gemini.gemini"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".webkitphoto.ImageGalleryActivity"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
+        <activity
+                android:name=".webkit.music"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".webkit.film"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".webkit.story"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".webkit.mainpage"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".webkit.video"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".newmess.NotificationActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".gif.gif"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".little.main"
+                android:exported="true"
+                android:theme="@style/AppTheme"/>
+        <activity android:name=".little.WidgetTypeSelectionActivity"/>
+        <activity android:name=".little.EditTextWidgetActivity"/>
+        <activity android:name=".little.EditLinkActivity"/>
 
         <receiver
-            android:name=".little.TextWidgetProvider"
-            android:exported="true">
+                android:name=".little.TextWidgetProvider"
+                android:exported="true">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
 
             <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/text_widget_info" />
+                    android:name="android.appwidget.provider"
+                    android:resource="@xml/text_widget_info"/>
         </receiver>
 
         <activity
-            android:name=".a.lycn"
-            android:exported="true"
-            android:theme="@style/AppTheme" />
+                android:name=".a.lycn"
+                android:exported="true"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".player.mp"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:screenOrientation="portrait"
-            android:taskAffinity=""
-            android:theme="@style/AppTheme">
+                android:name=".player.mp"
+                android:exported="true"
+                android:launchMode="singleTask"
+                android:screenOrientation="portrait"
+                android:taskAffinity=""
+                android:theme="@style/AppTheme">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.VIEW"/>
 
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:mimeType="audio/*" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
+                <data android:mimeType="audio/*"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
             </intent-filter>
         </activity>
 
         <service
-            android:name=".player.PlayerService"
-            android:enabled="true"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback"
-            tools:ignore="ForegroundServicePermission" />
+                android:name=".player.PlayerService"
+                android:enabled="true"
+                android:exported="false"
+                android:foregroundServiceType="mediaPlayback"
+                tools:ignore="ForegroundServicePermission"/>
 
         <activity
-            android:name=".kit.num"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.num"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".newerror"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".newerror"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.thirteen"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.thirteen"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.twelve"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.twelve"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".boot.boot"
-            android:exported="true"
-            android:launchMode="singleTask"
-            android:theme="@style/AppTheme">
+                android:name=".boot.boot"
+                android:exported="true"
+                android:launchMode="singleTask"
+                android:theme="@style/AppTheme">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.MAIN"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.VIEW"/>
 
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:mimeType="audio/*" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
+                <data android:mimeType="audio/*"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
             </intent-filter>
 
             <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/static_shortcuts" />
+                    android:name="android.app.shortcuts"
+                    android:resource="@xml/static_shortcuts"/>
         </activity>
         <activity
-            android:name=".message.chatactivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".message.chatactivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".fu.pdf"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".fu.pdf"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.search"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.search"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.scan_qrcode"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.scan_qrcode"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.QrGeneratorActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.QrGeneratorActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
 
         <receiver
-            android:name=".notice.NotificationReceiver"
-            android:enabled="true"
-            android:exported="false" />
+                android:name=".notice.NotificationReceiver"
+                android:enabled="true"
+                android:exported="false"/>
 
         <activity
-            android:name=".openfile.openfile"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:label="pashpon@qq.com"
-            android:theme="@style/AppTheme">
+                android:name=".openfile.openfile"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="pashpon@qq.com"
+                android:theme="@style/AppTheme">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.VIEW"/>
 
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
 
                 <data
-                    android:host="TODO"
-                    android:mimeType="text/plain" />
-                <data android:scheme="content" />
-                <data android:scheme="file" />
-                <data android:pathPattern=".*\\.txt" />
+                        android:host="TODO"
+                        android:mimeType="text/plain"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:pathPattern=".*\\.txt"/>
             </intent-filter>
             <intent-filter>
-                <action android:name="android.intent.action.OPEN_DOCUMENT" />
+                <action android:name="android.intent.action.OPEN_DOCUMENT"/>
 
-                <category android:name="android.intent.category.OPENABLE" />
+                <category android:name="android.intent.category.OPENABLE"/>
 
-                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
         <activity
-            android:name=".a.writer.guess"
-            android:exported="false" />
+                android:name=".a.writer.guess"
+                android:exported="false"/>
         <activity
-            android:name=".web.product"
-            android:exported="false" />
+                android:name=".web.product"
+                android:exported="false"/>
         <activity
-            android:name=".web.kinds"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".web.kinds"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.nine"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.nine"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".web.info"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".web.info"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".web.web"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".web.web"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.platform"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.platform"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.tech.repo"
-            android:exported="false" />
+                android:name=".a.tech.repo"
+                android:exported="false"/>
         <activity
-            android:name=".a.tech.hub"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.tech.hub"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.tech.techbook"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.tech.techbook"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.suggest"
-            android:exported="false" />
+                android:name=".a.suggest"
+                android:exported="false"/>
         <activity
-            android:name=".a.writer.photo"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.photo"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.write"
-            android:exported="false" />
+                android:name=".a.writer.write"
+                android:exported="false"/>
         <activity
-            android:name=".a.writer.novel"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.novel"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.writertalk"
-            android:exported="false" />
+                android:name=".a.writer.writertalk"
+                android:exported="false"/>
         <activity
-            android:name=".a.all"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.all"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.qita"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.qita"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.news"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.news"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.web"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.web"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.link"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.link"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.six"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.six"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.three"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.three"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.writer.two"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.writer.two"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".a.start"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".a.start"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.cun"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.cun"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".MainActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".org.shu"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".org.add"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".org.sao"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".org.orgmain"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".source.j"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".profile.up"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".acc.m"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".pa.scan"
-            android:enableOnBackInvokedCallback="true"
-            android:exported="true"
-            android:usesCleartextTraffic="true" />
-        <activity
-            android:name=".fu.look"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".kit.f"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".acc.ch"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".acc.ac"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".fu.SearchActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".fu.shop"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
-        <activity
-            android:name=".source.bang"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".org.shu"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".org.add"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".org.sao"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".org.orgmain"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".source.j"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".profile.up"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".acc.m"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".pa.scan"
+                android:enableOnBackInvokedCallback="true"
+                android:exported="true"
+                android:usesCleartextTraffic="true"/>
+        <activity
+                android:name=".fu.look"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".kit.f"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".acc.ch"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".acc.ac"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".fu.SearchActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".fu.shop"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
+        <activity
+                android:name=".source.bang"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".source.so"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".source.so"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".fu.group"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".fu.group"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".fu.club"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".fu.club"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.ma"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.ma"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.notice"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.notice"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".kit.kit"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".kit.kit"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.me"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.me"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.update"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.update"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.list"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.list"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.safe"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.safe"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.san"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.san"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.ai"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.ai"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".more"
-            android:configChanges="orientation|screenSize|keyboardHidden"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen" />
+                android:name=".more"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:exported="false"
+                android:theme="@style/Theme.AppCompat.Light.NoActionBar.Fullscreen"/>
         <activity
-            android:name=".pa.pa"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".pa.pa"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.lan"
-            android:exported="false" />
+                android:name=".profile.lan"
+                android:exported="false"/>
         <activity
-            android:name=".profile.book"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.book"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.error"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.error"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".video.video"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".video.video"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.future"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.future"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".superseded.fast"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".superseded.fast"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.version"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.version"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.inc"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.inc"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.nai"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.nai"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.alice"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.alice"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".main.NotificationsAdapter"
-            android:exported="false" />
+                android:name=".main.NotificationsAdapter"
+                android:exported="false"/>
         <activity
-            android:name=".SearchResultActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".SearchResultActivity"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.qudao"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.qudao"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".ai.ai_button"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".ai.ai_button"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.unial"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.unial"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".superseded.PlayActivity"
-            android:exported="false" />
+                android:name=".superseded.PlayActivity"
+                android:exported="false"/>
         <activity
-            android:name=".profile.checkit"
-            android:exported="false" />
+                android:name=".profile.checkit"
+                android:exported="false"/>
         <activity
-            android:name=".superseded.about"
-            android:exported="false" />
+                android:name=".superseded.about"
+                android:exported="false"/>
         <activity
-            android:name=".profile.down"
-            android:exported="false" />
+                android:name=".profile.down"
+                android:exported="false"/>
         <activity
-            android:name=".profile.settime.pay"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.settime.pay"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
         <activity
-            android:name=".profile.set"
-            android:exported="false"
-            android:theme="@style/AppTheme" />
+                android:name=".profile.set"
+                android:exported="false"
+                android:theme="@style/AppTheme"/>
 
         <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileprovider"
-            android:exported="false"
-            android:grantUriPermissions="true">
+                android:name="androidx.core.content.FileProvider"
+                android:authorities="${applicationId}.fileprovider"
+                android:exported="false"
+                android:grantUriPermissions="true">
             <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
+                    android:name="android.support.FILE_PROVIDER_PATHS"
+                    android:resource="@xml/file_paths"/>
         </provider>
     </application>
 

@@ -77,7 +77,7 @@ public class set extends AppCompatActivity {
 
         // 添加底部TextView
         TextView bottomTextView = new TextView(this);
-        bottomTextView.setText("LyraInc");
+        bottomTextView.setText("Rynx");
         bottomTextView.setTextSize(18);
         bottomTextView.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         LinearLayout.LayoutParams bottomParams = new LinearLayout.LayoutParams(

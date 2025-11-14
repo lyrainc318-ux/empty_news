@@ -61,7 +61,9 @@
 
     <string name="text_widget_desc">显示自定义文本内容的小组件</string>
 
-    <string name="permission_guide_text">请开启文件访问权限：\n1. 点击下方按钮跳转设置\n2. 找到「权限」选项\n3. 启用「文件与媒体」权限</string>
+    <string name="permission_guide_text">请开启文件访问权限：\n1. 点击下方按钮跳转设置\n2. 找到「权限」选项\n3.
+        启用「文件与媒体」权限
+    </string>
     <string name="go_to_settings">立即跳转设置</string>
     <string name="image_item_desc">图片缩略图</string>
     <string name="video_thumbnail">视频缩略图</string>
